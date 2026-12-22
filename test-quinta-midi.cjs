@@ -142,7 +142,7 @@ test('device reads the playing bass clip and builds pedal harmony with a melody 
 });
 test('AMXD payload matches source and all patch cords refer to real objects',()=>{
  const data=fs.readFileSync(path.join(dir,'QUINTA MIDI.amxd'));assert.equal(data.toString('ascii',0,4),'ampf');assert.equal(data.toString('ascii',8,12),'mmmm');assert.equal(data.readUInt32LE(28),data.length-32);
- assert.equal(data.subarray(32,-1).toString(),fs.readFileSync(path.join(dir,'QUINTA MIDI.maxpat'),'utf8'));
+ assert.equal(data.subarray(32,-1).toString(),fs.readFileSync(path.join(dir,'QUINTA MIDI.maxpat'),'utf8').replace(/\r\n/g,'\n'));
  function inspect(p){const ids=new Set(p.boxes.map(b=>b.box.id));for(const l of p.lines){assert(ids.has(l.patchline.source[0]));assert(ids.has(l.patchline.destination[0]));}for(const b of p.boxes)if(b.box.patcher)inspect(b.box.patcher);}inspect(JSON.parse(data.subarray(32,-1)).patcher);
 });
 test('arrangement takes, scoped edits, recall and per-part export',()=>{
