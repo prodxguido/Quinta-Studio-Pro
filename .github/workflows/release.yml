@@ -1,37 +1,36 @@
 name: Publicar versión de QUINTA
-
 on:
   push:
     tags:
       - 'v*'
-
 permissions:
   contents: write
-
 jobs:
   release:
     runs-on: windows-latest
     steps:
-      - name: Descargar código
-        uses: actions/checkout@v4
-      - name: Preparar Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - name: Instalar dependencias
-        run: npm ci
-      - name: Crear instalador y publicar release
-        run: npm run release -- --publish always
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Garantizar artefactos del actualizador
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - name: Validar tag estable y manifiesto
+        run: npm run launcher:verify
+      - run: npm run test:ci
+      - run: npm run dist
+      - run: node verify-package.cjs
+      - name: Calcular SHA-256
+        run: node scripts/verify-launcher.cjs --artifacts
+      - name: Crear release estable con notas
         shell: pwsh
-        run: |
-          $files = Get-ChildItem -LiteralPath release -File | Where-Object {
-            $_.Name -match '^QUINTA-Setup-.*\.(exe|blockmap)$' -or $_.Name -eq 'latest.yml'
-          }
-          if (-not $files) { throw 'No se encontraron los artefactos de actualización en release/' }
-          gh release upload $env:GITHUB_REF_NAME $files.FullName --clobber
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $installer = "release/QUINTA-Setup-$version-x64.exe"
+          gh release create $env:GITHUB_REF_NAME $installer "$installer.blockmap" release/latest.yml release/SHA256SUMS --verify-tag --generate-notes --title "QUINTA $version"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

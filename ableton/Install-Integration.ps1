@@ -1,6 +1,12 @@
 # Invoked by the QUINTA NSIS installer, including electron-updater installations.
 param([Parameter(Mandatory)][string]$DocumentsPath)
 $ErrorActionPreference = 'Stop'
+function Get-QuintaHash([string]$FilePath) {
+    $stream = [IO.File]::OpenRead($FilePath)
+    $sha = [Security.Cryptography.SHA256]::Create()
+    try { return [BitConverter]::ToString($sha.ComputeHash($stream)) }
+    finally { $sha.Dispose(); $stream.Dispose() }
+}
 $source = $PSScriptRoot
 $ableton = Join-Path $DocumentsPath 'Ableton'
 $library = Join-Path $ableton 'User Library'
@@ -52,7 +58,7 @@ try {
         $target = Join-Path $library $entry[1]
         New-Item -ItemType Directory -Force -Path (Split-Path $target) | Out-Null
         Copy-Item -LiteralPath $from -Destination $target -Force
-        if ((Get-FileHash -LiteralPath $from).Hash -ne (Get-FileHash -LiteralPath $target).Hash) { throw "Falló la copia de $target" }
+        if ((Get-QuintaHash $from) -ne (Get-QuintaHash $target)) { throw "Falló la copia de $target" }
     }
     New-Item -ItemType Directory -Force -Path (Split-Path $rackTarget) | Out-Null
     $outputStream = [IO.File]::Create($rackTarget)

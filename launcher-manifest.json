@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "com.quinta.studio",
+  "name": "QUINTA",
+  "version": "0.7.0",
+  "repository": {
+    "provider": "github",
+    "owner": "prodxguido",
+    "name": "Quinta-Studio-Pro",
+    "url": "https://github.com/prodxguido/Quinta-Studio-Pro"
+  },
+  "platforms": [
+    {
+      "os": "windows",
+      "arch": "x64",
+      "installer": {
+        "type": "nsis",
+        "asset": "QUINTA-Setup-{version}-x64.exe",
+        "silentArgs": ["/S"],
+        "scope": "user",
+        "requiresAdmin": false,
+        "notes": "El instalador configura también la integración con Ableton. Cerrá QUINTA y Live antes de actualizar."
+      },
+      "detection": {
+        "type": "windows-uninstall-registry",
+        "hives": ["HKCU", "HKLM"],
+        "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall",
+        "displayName": "QUINTA",
+        "versionValue": "DisplayVersion",
+        "locationValue": "InstallLocation",
+        "executable": "QUINTA.exe"
+      }
+    }
+  ],
+  "updates": {
+    "channel": "stable",
+    "source": "github-releases",
+    "tagFormat": "v{version}",
+    "releaseApi": "https://api.github.com/repos/prodxguido/Quinta-Studio-Pro/releases/latest",
+    "checksumAsset": "SHA256SUMS",
+    "checksumAlgorithm": "sha256",
+    "notesSource": "release-body",
+    "allowPrerelease": false
+  }
+}

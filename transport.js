@@ -4,10 +4,11 @@ const stopBeforeTransport=stop;
 stop=function(){transportGeneration++;if(transportTimer!==null)clearTimeout(transportTimer);transportTimer=null;stopBeforeTransport()};
 $('grid').onchange=()=>{gridStep();drawRoll()};
 play=function(){
- stop();const region=loopRegion();
- const currentNotes=()=>events().filter(n=>Number.isFinite(n.start)&&Number.isFinite(n.len)&&n.len>0&&n.start<region.end&&n.start+n.len>region.start).map(n=>({...n,start:Math.max(n.start,region.start)-region.start,len:Math.min(n.start+n.len,region.end)-Math.max(n.start,region.start)}));
+ stop();const preview=typeof arrangementPlayback!=='undefined'&&arrangementPlayback;
+ const region=preview?{start:0,end:preview.end}:loopRegion();
+ const currentNotes=()=>(preview&&arrangementPlayback?arrangementPlayback.notes:events()).filter(n=>Number.isFinite(n.start)&&Number.isFinite(n.len)&&n.len>0&&n.start<region.end&&n.start+n.len>region.start).map(n=>({...n,start:Math.max(n.start,region.start)-region.start,len:Math.min(n.start+n.len,region.end)-Math.max(n.start,region.start)}));
  const notes=currentNotes();
- const beats=loopBeats();if((!notes.length&&!state.drumLoop)||!beats)return;
+ const beats=region.end-region.start;if((!notes.length&&!state.drumLoop)||!beats)return;
  audio();playing=true;$('play').textContent='■ Detener';
  const generation=transportGeneration,beat=60/state.tempo;
  started=ctx.currentTime+.04;totalTime=beats*beat;

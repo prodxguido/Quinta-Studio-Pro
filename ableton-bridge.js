@@ -1,4 +1,5 @@
 const sendLiveButton=$('sendLive');
+const maxForLiveScript=document.createElement('script');maxForLiveScript.src='max-for-live.js';document.body.append(maxForLiveScript);
 function quintaArrangementPayload(){
  const chords=[];let offset=0;
  state.chords.forEach(c=>{c.notes.forEach(n=>chords.push({pitch:n.pitch,start_time:offset+n.start,duration:n.len,velocity:n.velocity||90,mute:!!(n.muted||state.chordsMuted)}));offset+=c.duration});

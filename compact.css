@@ -1,4 +1,24 @@
 main{padding:8px 24px;max-width:none}
+.arrange-panel{margin:12px 0;padding:14px 18px;background:#17231d;border:1px solid #415440;border-radius:10px;color:#f3f5e9}
+.arrange-heading,.arrange-launch,.arrange-takes{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.arrange-heading{justify-content:space-between}
+.arrange-heading h2,.arrange-heading h3{margin:0}
+.arrange-panel .arrange-heading h2,.arrange-dialog .arrange-heading h2{font:600 20px/1.25 system-ui,sans-serif;letter-spacing:-.03em}
+.arrange-dialog .arrange-fields label,.arrange-panel .arrange-heading label{font-size:12px;letter-spacing:.02em}
+.arrange-heading label{display:flex;align-items:center;gap:8px}
+.arrange-launch,.arrange-takes{margin-top:10px}
+.arrange-launch button,.arrange-takes button{flex:1 1 115px;min-height:38px}
+.arrange-launch button:first-child,.arrange-takes [aria-pressed=true]{background:#c4ed9c;color:#182313}
+#studioJump{max-width:230px}
+.arrange-dialog{width:min(590px,94vw);max-height:88vh;overflow:auto}
+.arrange-dialog [hidden]{display:none!important}
+.arrange-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:16px 0}
+.arrange-fields select{width:100%}
+.arrange-dialog details{margin:10px 0 18px}
+.arrange-dialog summary{cursor:pointer}
+.arrange-dialog #arrangeStatus{min-height:22px}
+.arrange-panel :focus-visible,.arrange-dialog :focus-visible{outline:2px solid #c4ed9c;outline-offset:2px}
+.edit-disclosure{margin:8px 0;color:#d9e4d5}.edit-disclosure summary{cursor:pointer;font-size:13px}
 main>header{margin:0 0 10px;min-height:38px;justify-content:flex-start}
 main>header .actions{width:100%;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 main>header .actions button{min-height:34px;padding:6px 10px;font-size:11px;line-height:1.15;white-space:nowrap}

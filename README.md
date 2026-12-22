@@ -1,10 +1,27 @@
 # QUINTA — Harmonic studio
 
+## Componer melodías y bajos
+
+En **Componer** podés generar una progresión, crear una melodía o un bajo, o armonizar un canal melódico. **Ir a una herramienta** lleva directamente al piano roll, la mezcla y los laboratorios. **Herramientas de edición** reúne el portapapeles de notas y el zoom.
+
+Elegí los acordes de origen y una parte nueva o existente. Probá las tres tomas con el mismo sonido. Con Loop activo, las alternativas entran en la próxima vuelta. **Conservar primera mitad**, **Región de loop** y **Acorde seleccionado** limitan los cambios. En **Control de notas** podés fijar el ritmo, registro y nota final. **Usar esta toma** guarda notas MIDI editables y admite Deshacer.
+
+**Armonizar melodía** usa la tónica y escala del proyecto. Admite canales dibujados e importación MIDI estándar tipo 0/1 por pista y canal, en tiempo musical. La batería del canal MIDI 10 se omite. Al aplicar, guarda la progresión principal y agrega la melodía si la importaste. Los acordes cambian cada cuatro tiempos. El dispositivo para Live ofrece el mismo motor en **Abrir editor → Arreglar melodía y bajo**, con lectura del loop del clip MIDI seleccionado.
+
+## QUINTA MIDI en Windows y macOS
+
+El instalador incluye QUINTA MIDI, sus tres scripts y una guía local. En la aplicación, **Cargar dispositivo Max for Live** solicita abrir el AMXD instalado; **Ayuda M4L** muestra su ubicación, instrucciones, reparación y selección de una User Library personalizada. La apertura no confirma la inserción en una pista: si Live no lo carga, usar **Mostrar carpeta** y arrastrar el dispositivo a una pista MIDI antes del sintetizador.
+
+En macOS, abrí **Ayuda M4L → Instalar / reparar** para copiar el dispositivo. La carpeta predeterminada de la biblioteca es `~/Music/Ableton/User Library` en macOS y `Documentos/Ableton/User Library` en Windows. En ambos sistemas el destino dentro de esa biblioteca es `Presets/MIDI Effects/Max MIDI Effect/QUINTA MIDI`. La ruta real se registra en `Documentos/Ableton/QUINTA-midi-install.json`; las reparaciones reutilizan esa ruta y guardan respaldos. Cerrá Live antes de actualizar. QUINTA MIDI funciona sin el Remote Script del importador anterior.
+
+Guía de [QUINTA MIDI](ableton/QUINTA%20MIDI/README.md). Las pruebas se ejecutan con `npm test`, `npm run test:midi`, `npm run test:install` (Windows) y `npm run test:ableton`. Para compilar localmente, usá `npm run dist` en Windows o `npm run dist:mac` en un Mac. En macOS se generan DMG para Apple Silicon e Intel en `release/`. Verificá el contenido con `node verify-package.cjs` o, para macOS, pasando la ruta a `QUINTA.app/Contents/Resources` como argumento.
+
 Abrir `index.html` en un navegador moderno. No requiere instalación. El sonido se activa con Reproducir o al seleccionar un acorde. Los archivos y el audio se procesan localmente. Las fuentes web son opcionales: sin conexión se usan fuentes del sistema.
 
 ## Uso
 
 - Elegir tónica y escala; pulsar grados para agregar acordes.
+- Explorar el laboratorio Techno · bajo pedal: seis sensaciones, cuatro presets por sensación, variantes aleatorias y guía melódica. En la app se puede tomar como referencia un canal MIDI propio o una nota manual; para leer clips de Live se usa QUINTA MIDI dentro de Ableton.
 - Seleccionar una tarjeta para editar color, inversión y duración. Arrastrar tarjetas para ordenar.
 - Arrastrar notas para cambiar altura y posición; arrastrar su extremo derecho para duración. Doble clic en el fondo agrega una nota; sobre una nota la elimina.
 - Insertar dominantes, sensibles, sustitutos o cadenas antes del acorde seleccionado.
@@ -15,7 +32,7 @@ Abrir `index.html` en un navegador moderno. No requiere instalación. El sonido 
 
 Esta implementación es una primera versión funcional, no la totalidad del producto propuesto. Incluye cuatro escalas, dieciocho tipos de acorde, préstamos del modo paralelo, seis movimientos de voces y cuatro ideas iniciales. La conducción es heurística y no un solucionador de contrapunto. Las sugerencias son cuatro opciones diatónicas orientativas, no recomendaciones contextuales. La variación agrega extensiones, no analiza una melodía.
 
-Pendientes: importación de melodías MIDI y armonización condicionada, exportación por voces o acordes, arrastre MIDI nativo al DAW, historial ramificado persistente, biblioteca de presets propios, fijación de voces internas, control continuo de complejidad, selección contextual de escalas menores y resoluciones engañosas asistidas. El sonido usa síntesis básica, no muestras de piano. La notación usa equivalentes enarmónicos simplificados. El piano roll visible cubre MIDI 48–89; proyectos importados con notas fuera de ese rango se reproducen pero no se ven correctamente.
+Pendientes de la primera versión (ver actualizaciones arriba y abajo): exportación por voces o acordes, arrastre MIDI nativo al DAW, historial ramificado persistente, biblioteca de presets propios, fijación de voces internas, control continuo de complejidad, selección contextual de escalas menores y resoluciones engañosas asistidas. El sonido usa síntesis básica, no muestras de piano. La notación usa equivalentes enarmónicos simplificados. El piano roll visible cubre MIDI 48–89; proyectos importados con notas fuera de ese rango se reproducen pero no se ven correctamente.
 
 ## Actualización del editor
 
@@ -56,6 +73,16 @@ Pruebas de regresión añadidas a `node test-studio.cjs`: botón de eliminación
 - Exportación MIDI tipo 1: pistas independientes para acordes y canales. Los canales silenciados se exportan vacíos. El audio sigue usando el sonido global del instrumento.
 - Biblioteca de 18 técnicas con filtros, búsqueda, fuentes y acciones prácticas: arpegios, guías melódicas, repetición, desplazamiento rítmico, duplicación de canal y comparaciones A/B.
 
-El piano roll ahora ajusta su rango a las notas y permite transposición dentro de MIDI 0–127. Esto reemplaza la limitación visual de la versión inicial indicada arriba. Cambiar la estructura o duración de los acordes no desplaza automáticamente los canales melódicos: sus posiciones son absolutas en tiempos. La exportación por pistas ya está disponible; la importación MIDI sigue pendiente.
+El piano roll ahora ajusta su rango a las notas y permite transposición dentro de MIDI 0–127. Esto reemplaza la limitación visual de la versión inicial indicada arriba. Cambiar la estructura o duración de los acordes no desplaza automáticamente los canales melódicos: sus posiciones son absolutas en tiempos. La exportación por pistas ya está disponible; la importación de una melodía MIDI está disponible desde Componer → Armonizar melodía.
 
 Verificación: `node --check app.js`, `node --check studio.js`, `node test-studio.cjs`. Las pruebas de lógica comprueban inicialización, transposición conjunta y límites MIDI, generación de arpegios, mute, repetición, deshacer y cabecera MIDI. Usan un DOM simulado; no sustituyen pruebas de interacción real. La prueba visual quedó bloqueada por la política del navegador de automatización para URLs `file://`. Falta validación visual y auditiva en navegador real.
+
+## Distribución desde el launcher central
+
+El contrato de integración está en [launcher-manifest.json](launcher-manifest.json). Describe QUINTA para Windows x64 con instalador NSIS por usuario. La detección busca el nombre de desinstalación exacto QUINTA en el registro y lee DisplayVersion e InstallLocation. El ejecutable esperado es QUINTA.exe dentro de esa ubicación.
+
+El launcher puede consultar el endpoint `releases/latest` de GitHub indicado en el manifiesto, comparar versiones estables y descargar el EXE junto con `SHA256SUMS`. Debe verificar SHA-256 antes de ejecutar el instalador. El argumento silencioso es `/S`. La instalación también configura Ableton en la biblioteca de documentos del usuario. Cerrá QUINTA y Live antes de instalar o actualizar.
+
+CI ejecuta pruebas y compila el instalador en Windows al subir a main o abrir un pull request. Un tag estable con formato `vX.Y.Z`, coincidente con package.json, activa el workflow de publicación. El release incluye el instalador, su blockmap, latest.yml, SHA256SUMS y notas generadas por GitHub. Los tags de prueba y las versiones preliminares se rechazan. El manifiesto describe el contrato propuesto para el launcher y requiere que el launcher implemente estos campos.
+
+Para validar localmente ejecutá `npm run launcher:verify` y `npm run test:ci` en Windows con Python disponible. Para compilar y verificar el paquete ejecutá `npm run dist`, `node verify-package.cjs` y `node scripts/verify-launcher.cjs --artifacts`. Estos comandos no publican versiones. No se debe crear un tag hasta solicitar expresamente una publicación.

@@ -26,6 +26,7 @@ $('progressionSeparate').onclick=()=>applyReggaetonProgression('separate');
 $('progressionCancel').onclick=()=>{pendingReggaeton=null;progressionDestination.close()};
 progressionDestination.addEventListener('cancel',()=>{pendingReggaeton=null});
 function composeChannel(kind){
+ if(kind==='melody'&&typeof openArrangement==='function'){openArrangement('melody',activeTrack>=0);return;}
  const harmony=sourceHarmony();if(!harmony.length)return toast('Elegí un canal con acordes reconocibles.');const notes=[];
  harmony.forEach(h=>{if(kind==='bass'||kind==='pedal'){notes.push({pitch:kind==='bass'?36+h.root:72+state.key,start:h.start,len:h.len,velocity:90});return}
  const pitches=[...new Set(h.pitches)].sort((a,b)=>a-b);if(!pitches.length)return;

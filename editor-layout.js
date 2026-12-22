@@ -7,20 +7,20 @@ function palettePreviews(){
  });
 }
 const renderWithPalettePreview=render;render=function(){renderWithPalettePreview();palettePreviews()};
-// Retain clipboard position state for keyboard shortcuts, without visual clutter.
-$('copyNotes').hidden=true;$('pasteNotes').hidden=true;$('pastePosition').closest('label').hidden=true;
-globalTools.querySelector('.hint').hidden=true;duplicateAction.hidden=true;
+const editDisclosure=document.createElement('details'),editHeading=document.createElement('summary');
+editDisclosure.className='edit-disclosure';editHeading.textContent='Herramientas de edición';
+const cutButton=document.createElement('button');cutButton.textContent='Cortar notas';cutButton.onclick=cutSelection;
+globalTools.prepend(cutButton);globalTools.before(editDisclosure);editDisclosure.append(editHeading,globalTools);
 $('rollwrap').before(controls);
 const gridSelector=$('grid'),transposeAmount=$('transposeAllAmount'),transposeButton=$('transposeAll');
 gridSelector.setAttribute('aria-label','Rejilla del piano roll');
 transposeButton.textContent='✓';transposeButton.title='Aplicar transposición en semitonos';transposeButton.setAttribute('aria-label','Aplicar transposición en semitonos');
-$('zoomY').closest('label').hidden=true;$('zoomX').closest('label').hidden=true;
+globalTools.append($('zoomY').closest('label'),$('zoomX').closest('label'));
 controls.append(gridSelector);
 const transposeTools=document.createElement('div');transposeTools.className='transpose-tools';transposeTools.append(transposeAmount.closest('label'),transposeButton);
 controls.append(transposeTools,$('selectionCount'));
 $('position').hidden=true;
 document.querySelector('.rollbar').remove();
-globalTools.style.display='none';
 $('rollwrap').addEventListener('wheel',e=>{
  if(!e.ctrlKey)return;e.preventDefault();e.stopPropagation();if(!e.deltaY)return;
  const wrap=$('rollwrap'),factor=e.deltaY<0?1.15:1/1.15;

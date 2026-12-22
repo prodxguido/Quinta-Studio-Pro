@@ -1,6 +1,6 @@
 {
   "name": "quinta-studio",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "description": "QUINTA — estudio de progresiones y edición MIDI",
   "author": "QUINTA",
   "private": true,
@@ -9,10 +9,18 @@
     "start": "electron .",
     "test:audio": "electron test-sound-design.cjs",
     "test:ableton": "node test-ableton.cjs",
+    "build:midi": "node \"ableton/QUINTA MIDI/build.cjs\"",
+    "test:midi": "node test-quinta-midi.cjs",
     "preview": "node preview-server.cjs",
     "dist": "electron-builder --win nsis --x64 --publish never",
-    "release": "electron-builder --win nsis --x64 --publish always",
-    "test": "node test-doubleclick.cjs && node test-inspector.cjs && node test-instruments.cjs && node test-session.cjs && node test-transport.cjs && node test-plugg.cjs && node test-workflow.cjs && node test-editing-tools.cjs && node test-refinements.cjs && node test-channel-export.cjs && node test-random-progression.cjs && node test-project-files.cjs"
+    "dist:mac": "electron-builder --mac dmg --arm64 --x64 --publish never",
+    "release": "npm run dist",
+    "test": "node test-doubleclick.cjs && node test-inspector.cjs && node test-instruments.cjs && node test-session.cjs && node test-transport.cjs && node test-plugg.cjs && node test-techno.cjs && node test-workflow.cjs && node test-editing-tools.cjs && node test-refinements.cjs && node test-channel-export.cjs && node test-random-progression.cjs && node test-project-files.cjs",
+    "predist": "npm run build:midi",
+    "predist:mac": "npm run build:midi",
+    "test:install": "node test-midi-install.cjs",
+    "test:ci": "npm test && npm run test:midi && npm run test:install && npm run test:ableton && node test-studio.cjs && node test-editing.cjs && npm run test:audio && node test-progression-destination.cjs",
+    "launcher:verify": "node scripts/verify-launcher.cjs"
   },
   "build": {
     "appId": "com.quinta.studio",
@@ -22,6 +30,7 @@
     },
     "files": [
       "workflow.js",
+      "studio-shell.js",
       "sound-design.js",
       "project-save.js",
       "editing-tools.js",
@@ -30,7 +39,11 @@
       "channel-export.js",
       "drum-loops.js",
       "composer.js",
+      "arranger.js",
+      "melody-import.js",
+      "ableton/QUINTA MIDI/quinta-engine.js",
       "assets/loops/**",
+      "!assets/loops/**/*.asd",
       "index.html",
       "*.css",
       "app.js",
@@ -39,12 +52,14 @@
       "session.js",
       "harmony.js",
       "plugg.js",
+      "techno.js",
       "instruments.js",
       "inspector.js",
       "transport.js",
       "loop-editor.js",
       "desktop/**",
-      "package.json"
+      "package.json",
+      "max-for-live.js"
     ],
     "extraResources": [
       {
@@ -56,13 +71,22 @@
           "*.js",
           "*.md",
           "*.ps1",
-          "Remote Scripts/**"
+          "QUINTA MIDI/*.amxd",
+          "QUINTA MIDI/*.js",
+          "QUINTA MIDI/*.md",
+          "Remote Scripts/**",
+          "!Remote Scripts/**/__pycache__/**",
+          "QUINTA MIDI/*.html"
         ]
       }
     ],
     "win": {
       "target": "nsis",
       "signAndEditExecutable": false
+    },
+    "mac": {
+      "category": "public.app-category.music",
+      "artifactName": "QUINTA-${version}-mac-${arch}.${ext}"
     },
     "portable": {
       "artifactName": "QUINTA-Portable-${version}-${arch}.${ext}",
@@ -84,7 +108,8 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "runAfterFinish": false,
-      "artifactName": "QUINTA-Setup-${version}-${arch}.${ext}"
+      "artifactName": "QUINTA-Setup-${version}-${arch}.${ext}",
+      "uninstallDisplayName": "QUINTA"
     }
   },
   "devDependencies": {

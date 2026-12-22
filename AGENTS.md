@@ -20,3 +20,11 @@ No activar el flujo si la frase aparece solo en una pregunta, explicación o dis
 6. El tag activa `.github/workflows/release.yml`, que compila el instalador de Windows y crea el GitHub Release. Informar el tag, el commit y el resultado/enlace del workflow o release si se puede consultar.
 
 Si no se puede autenticar contra GitHub, el remoto rechaza el push o falla el workflow, no afirmar que la publicación terminó. Informar el último paso completado y el error concreto sin mostrar secretos.
+
+## Launcher central y CI
+
+Mantener launcher-manifest.json sincronizado con package.json, package-lock.json y la configuración NSIS. El manifiesto describe Windows x64, instalación por usuario, detección por registro y actualización mediante releases estables de GitHub. Verificar con npm run launcher:verify.
+
+Para cambios de distribución ejecutar npm run test:ci en Windows con Python, npm run dist, node verify-package.cjs y node scripts/verify-launcher.cjs --artifacts. CI ejecuta estas verificaciones al subir cambios a main y en pull requests. El workflow de release valida el tag estable y publica SHA256SUMS y notas de GitHub junto con el instalador.
+
+Preparar la integración con el launcher no autoriza crear tags ni publicar releases. Solo ejecutar el flujo de publicación cuando el usuario lo solicite con PUBLICAR RELEASE como instrucción. No modificar tags históricos ni usar force push.

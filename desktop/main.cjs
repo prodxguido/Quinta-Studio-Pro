@@ -1,18 +1,19 @@
-const {app,BrowserWindow,shell,Menu,ipcMain,nativeImage}=require('electron');
+const {app,BrowserWindow,shell,Menu,ipcMain,nativeImage,dialog}=require('electron');
 const {autoUpdater}=require('electron-updater');
 const fs=require('node:fs');
 const path=require('node:path');
 const {sendToLive}=require('./live-transport.cjs');
-app.setAppUserModelId('com.quinta.studio');
+if(process.platform==='win32')app.setAppUserModelId('com.quinta.studio');
 function createWindow(){
  const win=new BrowserWindow({width:1440,height:940,minWidth:900,minHeight:650,backgroundColor:'#141615',title:'QUINTA',autoHideMenuBar:true,webPreferences:{preload:path.join(__dirname,'preload.cjs'),nodeIntegration:false,contextIsolation:true,sandbox:true,backgroundThrottling:false}});
- Menu.setApplicationMenu(null);
+ if(process.platform!=='darwin')Menu.setApplicationMenu(null);
  win.webContents.setWindowOpenHandler(({url})=>{if(url.startsWith('https://'))shell.openExternal(url);return {action:'deny'}});
  win.webContents.on('will-navigate',(event)=>event.preventDefault());
  win.webContents.session.setPermissionRequestHandler((contents,permission,callback)=>callback(false));
  win.loadFile(path.join(__dirname,'..','index.html'));
 }
 require('./project-files.cjs')(ipcMain,app);
+require('./max-for-live.cjs').register(ipcMain,app,shell,dialog);
 app.whenReady().then(createWindow);
 ipcMain.handle('send-to-live',(_event,payload)=>sendToLive(payload));
 autoUpdater.autoDownload=false;
@@ -35,4 +36,5 @@ ipcMain.on('drag-midi',(event,bytes)=>{
  const icon=nativeImage.createFromBuffer(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=','base64'));
  event.sender.startDrag({file,icon});
 });
-app.on('window-all-closed',()=>app.quit());
+app.on('activate',()=>{if(BrowserWindow.getAllWindows().length===0)createWindow();});
+app.on('window-all-closed',()=>{if(process.platform!=='darwin')app.quit();});

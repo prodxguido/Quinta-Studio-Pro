@@ -1,0 +1,302 @@
+/* QUINTA Studio: one visual system for composition, editing and mixing. */
+body.quinta-studio{--bg:#151719;--panel:#1b1d20;--line:#35383c;--muted:#a5aaa4;--lime:#cee98b;font-family:'DM Sans','Segoe UI',sans-serif;color:#ededdf;font-size:13px}
+.quinta-studio button,.quinta-studio select,.quinta-studio input{background:#25282c;border-color:var(--line);border-radius:5px;font-size:12px;padding:8px 10px;min-height:32px}
+.quinta-studio button:hover{background:#33373a;border-color:#777e72}.quinta-studio :focus-visible{outline:2px solid var(--lime);outline-offset:3px}.quinta-studio button:disabled{opacity:.45;cursor:default}.quinta-studio button.accent{background:var(--lime);color:#202619;font-weight:600}.quinta-studio input[type=checkbox]{min-height:0;accent-color:var(--lime)}
+.quinta-studio>aside{width:126px;background:var(--panel);padding:22px 12px}.quinta-studio .logo{font-size:29px}.quinta-studio .quick-channels{top:94px;left:10px;right:10px;gap:8px}.quinta-studio .quick-channels button{text-align:left;padding:12px 8px;min-height:42px;background:transparent;border-color:transparent;font-size:12px}.quinta-studio .quick-channels button[aria-pressed=true]{background:#2c3228;border-color:#65734d;color:#e7efda}
+.quinta-studio main{margin-left:126px;padding:0 24px 24px;max-width:none}.quinta-studio main>header{min-height:72px;margin:0;border-bottom:1px solid var(--line);gap:24px;flex-wrap:wrap;padding:14px 0}.quinta-studio .studio-brand{display:flex;flex-direction:column;gap:4px;flex-shrink:0}.studio-brand strong{font-size:18px;letter-spacing:3px;font-weight:600}.studio-brand strong span{color:var(--lime)}.studio-brand>span{font-size:9px;letter-spacing:2px;color:var(--muted)}.quinta-studio main>header .actions{width:auto;flex:1;justify-content:flex-end;gap:8px}.quinta-studio #sendLive{background:transparent;color:#ededdf;border-color:var(--line)}
+.studio-menu{position:relative}.studio-menu>summary{list-style:none;cursor:pointer;padding:8px 10px;border-radius:5px;color:#c7cbc3}.studio-menu>summary:after{content:' ⌄';color:var(--muted)}.studio-menu[open]>summary{background:#2b2e32}.studio-menu-content{position:absolute;top:calc(100% + 8px);right:0;min-width:235px;padding:8px;display:grid;gap:5px;z-index:90;border:1px solid var(--line);border-radius:7px;background:#202226;box-shadow:0 12px 35px #0006}.studio-menu-content button{text-align:left!important;white-space:normal!important}
+.quinta-studio main>.toolbar{position:sticky;top:0;z-index:15;flex-wrap:wrap;padding:12px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--bg);gap:14px}.quinta-studio .toolbar>label{font-size:10px;letter-spacing:1px}.quinta-studio .toolbar>label select,.quinta-studio .toolbar>label input{margin-top:4px}.quinta-studio .toolbar .preset-browser{width:220px;margin-top:4px}.quinta-studio #play{min-width:115px;min-height:42px}.quinta-studio .toolbar #undo,.quinta-studio .toolbar #redo{background:transparent;font-size:11px}
+.quinta-studio .arrange-panel{padding:12px 0;margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;color:inherit}.quinta-studio .arrange-panel .arrange-heading h2{font-size:13px;font-weight:500;letter-spacing:0}.quinta-studio .arrange-heading label{font-size:11px}.quinta-studio .arrange-launch{gap:8px;margin-top:10px}.quinta-studio .arrange-launch button{flex:0 1 auto;min-width:140px;min-height:34px}.quinta-studio .arrange-launch button:first-child{background:#293125;border-color:#566447;color:#dfedc6}.quinta-studio #studioJump{font-size:11px;max-width:210px}.quinta-studio .degrees{padding:16px 0}.quinta-studio .degrees .sectiontitle{margin-bottom:10px}.quinta-studio .degrees .degree-preview-wrap,.quinta-studio .degrees .degree-preview-wrap>.degree{min-height:72px}.quinta-studio .degree{background:var(--panel)}.quinta-studio .degree b{font-family:inherit!important;font-size:20px!important}.quinta-studio .degree small{font-size:10px}.quinta-studio .degree span{color:var(--muted)}.quinta-studio .degree-preview{background:transparent;border:0}
+.quinta-studio .workspace{grid-template-columns:minmax(0,1fr) 252px;gap:0;border:1px solid var(--line);border-radius:8px;overflow:visible}.quinta-studio .editor,.quinta-studio .inspector{border:0;border-radius:0;padding:18px;background:var(--panel)}.quinta-studio .editor{border-radius:8px 0 0 8px}.quinta-studio .inspector{border-left:1px solid var(--line);border-radius:0 8px 8px 0}.studio-context{font-size:10px;letter-spacing:1.5px;color:var(--muted);margin-bottom:16px}.quinta-studio .editor>.sectiontitle{gap:10px}.quinta-studio .editor>.sectiontitle>div{gap:5px}.quinta-studio .local-history{display:none}.quinta-studio .editor #chords{margin:12px 0;gap:8px}.quinta-studio .editor #chords .chord{min-width:112px;padding:10px 12px;border-top-width:1px}.quinta-studio .chord.active{background:#2b3225;border-color:#aec782}.quinta-studio .editor #chords .chord b{font-size:24px;font-family:inherit;margin:6px 0}.quinta-studio .edit-disclosure{color:var(--muted);margin:12px 0}.quinta-studio #rollwrap{height:clamp(260px,38vh,480px);border-color:#3a3e42;border-radius:3px}.quinta-studio #roll .beatline.subdivision{border-color:#2c3034}.quinta-studio #roll .beatline.beat{border-color:#45494c}.quinta-studio #roll .beatline.bar{border-color:#718168}.quinta-studio .key{background:#b5bcb2;color:#20261d}.quinta-studio .key.black{background:#292d30;color:#b9c1b4}.quinta-studio .note.editable{background:#afc781;color:#202719;border-color:#b9cf95}.quinta-studio .note.picked{background:#d9edae;border-color:#f1f7e5;box-shadow:0 0 0 1px #f1f7e5}.quinta-studio #loopRuler{background:#20242a}.quinta-studio .loop-bracket{background:#98b46533;border-top-width:2px}.quinta-studio .studio-controls button{font-size:11px;padding:5px 7px}.quinta-studio .performance-options{padding-top:12px;border-top:1px solid var(--line)}
+.quinta-studio .inspector #chordname{font:500 27px/1.2 'DM Sans',sans-serif;color:#e4ebd5;overflow-wrap:anywhere;margin:16px 0 8px}.quinta-studio .inspector #chordname .chord-degree-select{font:500 24px 'DM Sans',sans-serif;background:#25292c;color:#e4ebd5;border-color:var(--line)}.quinta-studio .inspector-group{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}.quinta-studio .inspector-group>h3{font:500 12px 'DM Sans',sans-serif;color:#e2e5dc;margin:0 0 12px}.quinta-studio .inspector-group>label{display:block;margin:12px 0}.quinta-studio .inspector label{font-size:10px;letter-spacing:.6px}.quinta-studio .inspector .pair{gap:8px;flex-wrap:wrap}.quinta-studio .inspector button{font-size:11px}.quinta-studio .inspector>hr{display:none}.quinta-studio .advanced-harmony summary{color:#d3d9ca}.quinta-studio .inspector .hint{line-height:1.6}
+.studio-mixer{margin-top:16px;border-top:1px solid var(--line)}.studio-mixer>summary{padding:14px 0;cursor:pointer;font-size:12px;color:#d1d7c9}.quinta-studio .editor .channels{margin-top:0;border:0;padding:0;background:transparent}.quinta-studio .editor .channel-row.mixer-strip,.quinta-studio .editor .loop-strip{background:#202326;border-color:var(--line);color:#e1e6db;border-radius:4px;grid-template-rows:34px repeat(4,29px) 80px 170px 64px}.quinta-studio .mixer-strip>.channel-select,.quinta-studio .loop-strip-header{background:#2b3031;color:#e2e7db;font-weight:500}.quinta-studio .mixer-strip>.channel-select[aria-pressed=true]{background:#35412a;color:#e7f1d6}.quinta-studio .mixer-strip>.preset-browser,.quinta-studio .mixer-strip>.channel-arp,.quinta-studio .mixer-strip>.channel-fx,.quinta-studio .loop-strip>.loop-choice,.quinta-studio .loop-strip>.loop-future{background:#24272a;border-color:var(--line);color:#d3d9cf}.quinta-studio .mixer-strip>details>summary,.quinta-studio .mixer-strip>details>summary:before{color:#d3d9cf}.quinta-studio .mixer-strip>details[open]>summary,.quinta-studio .loop-choice[open]>summary{background:#35412a}.quinta-studio .editor .mixer-strip>.mixer-knobs,.quinta-studio .editor .loop-strip>.mixer-knobs,.quinta-studio .editor .mixer-strip>.mixer-volume,.quinta-studio .loop-strip>.mixer-volume,.quinta-studio .mixer-strip>.mixer-actions,.quinta-studio .loop-strip-footer{background:#202326;border-color:var(--line);color:#bfc7b8}.quinta-studio .mixer-knobs>label,.quinta-studio .mixer-knobs output,.quinta-studio .mixer-volume output,.quinta-studio .mixer-volume-scale{color:#bfc7b8!important}.quinta-studio .mixer-fader{height:126px}.quinta-studio .mixer-fader input[type=range]{height:122px!important;accent-color:#b8cd91!important}.quinta-studio .mixer-knobs .reverb-knob{background:#303631;border-color:#8a9d77}.quinta-studio .mixer-knobs .reverb-knob:after{background:#d9e6c4}.quinta-studio .mixer-actions button{background:#2d3134;color:#dce2d4;border-color:#444a43;font-size:10px}.quinta-studio .mixer-actions .channel-delete{color:#e4afa5}.quinta-studio .bottom{border-top:1px solid var(--line);padding-top:18px}.quinta-studio .session-dialog{background:#202226;border-color:#42473f;border-radius:9px}.quinta-studio .arrange-dialog .arrange-heading h2{font-size:22px}.quinta-studio .arrange-dialog label{font-size:12px;letter-spacing:0}.quinta-studio .arrange-takes button[aria-pressed=true]{background:#36432b;color:#e8f2da;border-color:#9bac7b}.quinta-studio .library>details>summary{font:500 16px 'DM Sans',sans-serif;color:#d1d8c9}.quinta-studio .lesson{background:var(--panel)}
+@media(min-width:1600px){.quinta-studio main{padding-left:32px;padding-right:32px}.quinta-studio .workspace{grid-template-columns:minmax(0,1fr) 280px}.quinta-studio #rollwrap{height:42vh}}
+@media(max-width:1100px){.quinta-studio>aside{width:96px}.quinta-studio main{margin-left:96px;padding:0 16px 20px}.quinta-studio .workspace{grid-template-columns:minmax(0,1fr) 224px}.quinta-studio .toolbar .preset-browser{width:170px}.quinta-studio .editor,.quinta-studio .inspector{padding:12px}.quinta-studio main>header{flex-direction:row;align-items:center}.quinta-studio .degrees #degrees{grid-template-columns:repeat(7,minmax(0,1fr))}.quinta-studio .degree small{display:none}.quinta-studio .degrees .degree-preview-wrap>.degree{padding-right:10px;padding-top:28px}}
+@media(max-width:800px){.quinta-studio .workspace{grid-template-columns:1fr}.quinta-studio .inspector{border-left:0;border-top:1px solid var(--line);border-radius:0 0 8px 8px}.quinta-studio .inspector-group{display:inline-block;vertical-align:top;width:calc(50% - 12px);margin-right:12px}.quinta-studio .toolbar{position:static!important}.quinta-studio .degrees #degrees{grid-template-columns:repeat(4,minmax(0,1fr))}.quinta-studio .sectiontitle{flex-wrap:wrap}.quinta-studio .editor.expanded{padding:16px}}
+@media(max-width:650px){.quinta-studio>aside{display:flex;position:relative;width:100%;height:auto;padding:10px;border-right:0;border-bottom:1px solid var(--line);align-items:stretch}.quinta-studio>aside>.logo,.quinta-studio>aside>small{display:none}.quinta-studio .quick-channels{position:static;display:flex;flex-direction:row;overflow-x:auto}.quinta-studio .quick-channels button{width:auto;min-width:90px}.quinta-studio main{margin:0;padding:0 10px 16px}.quinta-studio main>header .actions{justify-content:flex-start}.quinta-studio main>header{gap:12px}.quinta-studio .studio-brand{width:100%}.quinta-studio .toolbar .spacer{display:none}.quinta-studio .arrange-launch button{flex:1 1 130px}.quinta-studio .arrange-heading{gap:10px}.quinta-studio .inspector-group{display:block;width:100%;margin-right:0}.quinta-studio .studio-menu-content{left:0;right:auto}.quinta-studio .toolbar>label{max-width:100%}.quinta-studio .bottom{grid-template-columns:1fr}.quinta-studio .editor>.sectiontitle>div{justify-content:flex-start}.quinta-studio .editor #chords .chord{min-width:100px}}
+/* Keep the musical canvas visible on laptop displays. */
+@media(min-width:1101px){
+ .quinta-studio .arrange-panel{display:flex;align-items:center;gap:18px;padding:12px 0;flex-wrap:wrap}
+ .quinta-studio .arrange-panel .arrange-heading{display:contents}.quinta-studio .arrange-panel .arrange-heading>label{order:3;margin-left:auto}
+ .quinta-studio .arrange-launch{margin:0;flex-wrap:wrap}.quinta-studio .arrange-launch button{min-width:120px}
+ .quinta-studio .degrees{padding:12px 0}.quinta-studio .degrees .degree-preview-wrap,.quinta-studio .degrees .degree-preview-wrap>.degree{min-height:62px}
+ .quinta-studio .editor #chords .chord{padding:7px 10px}.quinta-studio .editor #chords .chord b{margin:4px 0;font-size:21px}
+ .quinta-studio .studio-context{margin-bottom:8px}.quinta-studio .editor>.sectiontitle{margin-bottom:8px}
+ .quinta-studio .inspector{max-height:650px;overflow-y:auto;scrollbar-width:thin}
+ .quinta-studio #rollwrap{height:280px}
+}
+/* Workstation layout: the notes, not the document, own the remaining height. */
+@media(min-width:801px){
+ body.quinta-studio{height:100dvh;overflow:hidden}
+ .quinta-studio main{height:100dvh;display:grid;grid-template-rows:58px 70px 54px minmax(0,1fr) 44px;padding:0 18px;gap:0}
+ .quinta-studio main>header{min-height:0;padding:8px 0;flex-wrap:nowrap}
+ .quinta-studio .studio-brand strong{font-size:16px}.quinta-studio .studio-brand>span{font-size:8px}
+ .quinta-studio main>.toolbar{position:relative!important;padding:8px 0;flex-wrap:nowrap;gap:10px}
+ .quinta-studio .toolbar .preset-browser{width:180px}.quinta-studio #play{min-width:96px;min-height:36px}
+ .quinta-studio .arrange-panel{display:flex;align-items:center;gap:12px;padding:7px 0;flex-wrap:nowrap;border-bottom:0}
+ .quinta-studio .arrange-panel .arrange-heading{display:contents}.quinta-studio .arrange-panel .arrange-heading>h2{display:none}
+ .quinta-studio .arrange-panel .arrange-heading>label{order:3;margin-left:auto;font-size:0;gap:0}
+ .quinta-studio #studioJump{width:155px}.quinta-studio .arrange-launch{margin:0;gap:6px;flex-wrap:nowrap}
+ .quinta-studio .arrange-launch button{min-width:0;padding:7px 12px;font-size:11px}
+ .quinta-studio .workspace{min-height:0;overflow:hidden;grid-template-columns:minmax(0,1fr) 244px;border-radius:7px;background:var(--panel)}
+ .quinta-studio .editor{height:100%;min-height:0;display:flex;flex-direction:column;padding:14px 16px 10px;overflow:hidden;gap:0}
+ .quinta-studio .editor>*{flex-shrink:0}.quinta-studio .studio-context{margin:0 0 10px;font-size:10px}
+ .quinta-studio .editor>.degrees{padding:0 0 12px;margin:0 0 10px;border-bottom:1px solid var(--line)}
+ .quinta-studio .degrees .sectiontitle{display:none}.quinta-studio .degrees #degrees{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+ .quinta-studio .degrees .degree-preview-wrap,.quinta-studio .degrees .degree-preview-wrap>.degree{min-height:46px;height:46px}
+ .quinta-studio .degrees .degree-preview-wrap>.degree{padding:5px 22px 5px 9px;display:flex;align-items:center;gap:8px;border-color:#353a3d;background:#202326}
+ .quinta-studio .degree b{font-size:16px!important;margin:0!important}.quinta-studio .degree small{display:none}.quinta-studio .degree span{font-size:10px}
+ .quinta-studio .degree-preview{width:18px;height:18px;right:3px;top:14px;font-size:10px}
+ .quinta-studio .editor>.sectiontitle{margin:0 0 7px;flex-wrap:nowrap}.quinta-studio .editor>.sectiontitle h2{font-size:11px;white-space:nowrap}
+ .quinta-studio .editor>.sectiontitle>div{flex-wrap:nowrap;gap:4px}.quinta-studio .editor>.sectiontitle button,.quinta-studio .editor>.sectiontitle select{font-size:10px;min-height:27px;padding:4px 7px}
+ .quinta-studio .editor>.sectiontitle>.local-history{display:none!important}
+ .quinta-studio #randomChordCount{min-width:65px!important;height:27px!important;font-size:10px!important}
+ .quinta-studio .editor #chords{min-height:70px;margin:0 0 8px;padding:0;gap:7px}
+ .quinta-studio .editor #chords .chord{min-width:100px;flex:1;max-width:240px;padding:6px 10px;border-radius:4px}
+ .quinta-studio .editor #chords .chord b{font-size:21px;margin:3px 0}.quinta-studio .editor #chords .chord small{font-size:9px}
+ .quinta-studio .recognized-chords{margin:0;max-height:50px;overflow:auto}.quinta-studio .recognized-chords>p{margin:4px 0;font-size:10px}
+ .quinta-studio .edit-disclosure{margin:0 0 6px;position:relative}.quinta-studio .edit-disclosure>summary{font-size:11px}
+ .quinta-studio .edit-disclosure[open]>div{position:absolute;top:23px;left:0;right:0;max-height:240px;overflow:auto;background:#25292d;border:1px solid #535d4a;padding:12px;z-index:12;box-shadow:0 10px 30px #0008}
+ .quinta-studio .loop-panel{margin:0}.quinta-studio #loopRuler{height:30px}.quinta-studio .loop-bracket{top:15px;height:13px;font-size:8px}.quinta-studio .loop-handle{width:7px}
+ .quinta-studio .studio-controls{margin:5px 0;gap:4px}.quinta-studio .studio-controls button,.quinta-studio .studio-controls #grid{font-size:10px;min-height:26px;padding:3px 6px}
+ .quinta-studio .studio-controls .transpose-tools label{font-size:9px}.quinta-studio .studio-controls .transpose-tools #transposeAllAmount{padding:3px;width:40px;font-size:10px;min-height:26px}
+ .quinta-studio .canvas-caption{display:flex;justify-content:space-between;color:var(--muted);font-size:9px;letter-spacing:.7px;padding:4px 0 7px}
+ .quinta-studio #rollwrap{height:auto!important;flex:1 1 120px;min-height:100px;background:#181b1e}
+ .quinta-studio .performance-options{margin:7px 0 0;padding:7px 0 0;gap:8px}.quinta-studio .performance-options select{min-height:26px;font-size:10px;padding:4px 6px}
+ .quinta-studio .inspector{height:100%;max-height:none;overflow:auto;padding:16px}.quinta-studio .inspector #chordname{font-size:24px}.quinta-studio .inspector-group{margin-top:12px;padding-top:12px}
+ .quinta-studio .studio-dock{display:flex;align-items:center;gap:14px;position:relative}.quinta-studio .studio-dock>button{border:0;background:transparent;font-size:11px}
+ .quinta-studio .studio-mixer{margin:0;border:0}.quinta-studio .studio-mixer>summary{font-size:11px;padding:8px}
+ .quinta-studio .studio-mixer>.channels{position:absolute!important;bottom:44px;left:0;right:0;max-height:min(600px,75vh)!important;overflow:auto!important;padding:16px!important;background:#202326!important;border:1px solid #4a5144!important;box-shadow:0 -15px 50px #0008;z-index:30}
+ .quinta-studio .studio-dock .mixer-scroll{overflow-x:auto}.quinta-studio .studio-dock .mixer-frame{display:flex;gap:4px}
+ .quinta-studio .studio-dock #trackList{display:flex;flex-wrap:nowrap;gap:4px}.quinta-studio .studio-dock .mixer-strip{min-width:148px;width:148px;flex-shrink:0}
+ .quinta-studio .studio-dock .loop-strip{min-width:74px;width:74px}
+ .quinta-studio .studio-dock .channel-row.mixer-strip{display:grid;grid-template-columns:1fr;grid-template-rows:34px repeat(4,29px) 80px 170px 64px;padding:0;background:#202326;border:1px solid var(--line)}
+ .quinta-studio .studio-dock .mixer-volume{display:flex;flex-direction:column;align-items:center}.quinta-studio .studio-dock .mixer-fader input{writing-mode:vertical-lr;direction:rtl;width:18px!important}
+ .quinta-studio .dock-hint{margin-left:auto;font-size:9px;letter-spacing:1px;color:var(--muted)}
+ .quinta-studio .editor.expanded{position:fixed;height:auto;padding:18px;inset:12px;z-index:40}
+}
+.quinta-studio .studio-explore{width:min(1050px,94vw);max-width:1050px;max-height:88vh;overflow:auto}.quinta-studio .explore-heading{display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--line)}.quinta-studio .studio-explore .bottom{margin-top:0}.quinta-studio .studio-explore .library{padding-top:12px}
+@media(max-width:1100px) and (min-width:801px){.quinta-studio main{margin-left:96px;padding:0 10px}.quinta-studio .workspace{grid-template-columns:minmax(0,1fr) 210px}.quinta-studio .toolbar .preset-browser{width:145px}.quinta-studio .toolbar{gap:6px!important}.quinta-studio .toolbar #undo,.quinta-studio .toolbar #redo{padding:4px;font-size:10px}.quinta-studio .arrange-launch button{padding:6px;font-size:10px}.quinta-studio #studioJump{width:130px}.quinta-studio .editor{padding:10px}.quinta-studio .editor>.sectiontitle{flex-wrap:wrap}.quinta-studio .degrees .degree-preview-wrap>.degree{gap:3px;padding-left:5px}.quinta-studio .degree b{font-size:13px!important}.quinta-studio .canvas-caption span:last-child{display:none}}
+@media(max-width:800px){.studio-dock{padding:12px 0}.dock-hint,.canvas-caption{display:none}}
+@media(min-width:1101px){
+ .quinta-studio main{grid-template-rows:50px 62px 46px minmax(0,1fr) 40px}
+ .quinta-studio .editor{padding-top:10px}.quinta-studio .studio-context{margin-bottom:7px}
+ .quinta-studio .editor>.degrees{padding-bottom:8px;margin-bottom:8px}
+ .quinta-studio .degrees .degree-preview-wrap,.quinta-studio .degrees .degree-preview-wrap>.degree{height:38px;min-height:38px}
+ .quinta-studio .degree-preview{top:10px}.quinta-studio .editor #chords{min-height:64px;margin-bottom:6px}
+ .quinta-studio .performance-options{padding-top:5px;margin-top:5px;min-height:34px}.quinta-studio .performance-options>label{display:flex;gap:6px;align-items:center}.quinta-studio .performance-options label select{margin:0}
+ .quinta-studio .studio-mixer>.channels{bottom:40px}
+}
+.quinta-studio .studio-dock .mixer-strip>.mixer-knobs{display:flex;align-items:center;justify-content:space-evenly;background:#202326;border-top:1px solid var(--line);padding:5px}
+.quinta-studio .studio-dock .mixer-strip>.mixer-volume{background:#202326;color:#cbd4c1;border-top:1px solid var(--line);margin:0;padding:6px 0;gap:4px}
+.quinta-studio .studio-dock .loop-strip{display:grid;grid-template-columns:1fr;grid-template-rows:34px repeat(4,29px) 80px 170px 64px;border:1px solid var(--line);border-radius:4px;background:#202326}
+.quinta-studio .studio-dock .mixer-strip>.mixer-actions{background:#25292c}
+.quinta-studio .studio-dock .mixer-knobs>label{display:grid;justify-items:center;font-size:10px;gap:4px}
+.quinta-studio .studio-dock .mixer-scroll{min-width:0;flex:1;overflow:auto}
+/* Studio light · composition surface from the original QUINTA concept. */
+body.quinta-studio{
+ color-scheme:light;--bg:#f3f3ee;--panel:#f8f8f4;--line:#d5d8ce;
+ --muted:#586356;--lime:#cbe789;--ink:#252a26;--olive:#657f3f;--paper:#fff;
+ background:var(--bg);color:var(--ink);font-family:Inter,'Segoe UI',sans-serif;
+ overflow:auto;height:auto;
+}
+.quinta-studio main{
+ display:block;width:min(100% - 36px,1370px);height:auto;margin:18px auto;
+ padding:0;border:1px solid var(--line);border-radius:12px;background:var(--bg);
+}
+.quinta-studio main>header{padding:18px 24px;gap:20px;min-height:74px}
+.quinta-studio .studio-brand strong{font-size:19px;letter-spacing:3px}
+.quinta-studio .studio-brand strong span{color:var(--olive)}
+.quinta-studio .studio-brand>span{display:none}
+.studio-project{border-left:1px solid var(--line);padding-left:20px;min-width:0}
+.studio-project strong,.studio-project span{display:block}
+.studio-project strong{font-size:14px;font-weight:500;overflow-wrap:anywhere}
+.studio-project span{font-size:11px;color:var(--muted);margin-top:4px}
+.quinta-studio main>.toolbar{
+ padding:10px 24px;min-height:60px;gap:12px;background:var(--panel);
+ flex-wrap:wrap;border-radius:0;z-index:12;
+}
+.quinta-studio button,.quinta-studio select,.quinta-studio input{background:var(--paper);color:var(--ink);border-color:var(--line)}
+.quinta-studio button:hover,.quinta-studio button:focus-visible{background:#edf0e6;border-color:var(--olive)}
+.quinta-studio :focus-visible{outline-color:#587332}
+.quinta-studio button.accent,.quinta-studio #sendLive,.quinta-studio #export{color:var(--ink);border-color:var(--line);background:var(--paper);font-weight:500}
+.quinta-studio #play{font-size:0;min-width:38px;width:38px;min-height:34px;background:var(--lime);border-color:#bfd978}
+.quinta-studio #play::before{content:'▷';font-size:20px;line-height:1}
+.quinta-studio #play[aria-label=Detener]::before{content:'■';font-size:14px}
+.studio-position,.studio-signature{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.quinta-studio .toolbar>label{display:flex;align-items:center;gap:5px;font-size:10px}
+.quinta-studio .toolbar>label select,.quinta-studio .toolbar>label input,.quinta-studio .toolbar .preset-browser{margin:0}
+.quinta-studio #tempo{width:57px}
+.quinta-studio .toolbar .preset-browser{width:auto;min-width:125px}
+.quinta-studio .workspace{
+ display:grid;grid-template-columns:142px minmax(0,1fr);gap:0;
+ border:0;border-radius:0;background:var(--bg);overflow:visible;
+}
+.studio-rail{background:var(--panel);border-right:1px solid var(--line);padding:19px 10px}
+.rail-label,.quinta-studio .editor>.sectiontitle h2{
+ color:var(--muted);font-size:10px;letter-spacing:1.25px;text-transform:uppercase;
+}
+.rail-label{padding:0 9px;margin-bottom:14px}
+.quinta-studio .studio-rail .quick-channels{position:static;overflow:visible;gap:5px}
+.quinta-studio .studio-rail button{
+ width:100%;text-align:left;background:transparent;border:1px solid transparent;
+ padding:10px 8px;font-size:13px;white-space:normal;overflow-wrap:anywhere;
+}
+.quinta-studio .studio-rail button[aria-pressed=true]{background:var(--paper);border-color:var(--line);color:var(--ink)}
+.quinta-studio .studio-rail button[aria-pressed=true]::before{content:'●';font-size:9px;color:var(--olive);margin-right:5px}
+.track-sound{display:block;color:var(--muted);font-weight:400;font-size:11px;margin-top:5px}
+.track-preview{display:flex;align-items:flex-start;gap:2px;height:21px;margin-top:9px;color:var(--olive)}
+.track-preview i{width:5px;height:2px;background:currentColor;margin-top:calc(var(--pitch)*2px)}
+.track-preview:empty{display:none}
+.quinta-studio .editor{
+ height:auto;min-width:0;overflow:visible;display:block;border-radius:0;background:var(--bg);padding:18px 20px 16px;
+}
+.quinta-studio .studio-context{font-size:16px;font-weight:600;color:var(--ink);letter-spacing:0;margin:0 0 9px}
+.quinta-studio .editor .arrange-panel,.quinta-studio .editor .arrange-launch{
+ display:flex;align-items:center;flex-wrap:wrap;gap:5px;padding:0;margin:0 0 9px;border:0;
+}
+.quinta-studio .editor .arrange-launch{margin:0}
+.quinta-studio .editor .arrange-launch button{background:transparent;color:var(--ink);border-color:transparent;min-width:0;min-height:28px;padding:4px 7px}
+.quinta-studio .editor .arrange-launch button:hover{border-color:var(--line);background:var(--paper)}
+.quinta-studio .arrange-heading>h2,.quinta-studio .degrees .sectiontitle{display:none}
+.quinta-studio .arrange-heading{display:contents}
+.quinta-studio .arrange-heading>label{font-size:0;margin-left:auto;order:3}
+.quinta-studio #studioJump{width:143px;height:28px;min-height:28px;padding:3px 7px}
+.quinta-studio .editor>.degrees{padding:0;margin:0 0 19px;border:0}
+.quinta-studio .degrees #degrees{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.quinta-studio .degrees .degree-preview-wrap,.quinta-studio .degrees .degree-preview-wrap>.degree{height:53px;min-height:53px}
+.quinta-studio .degrees .degree-preview-wrap>.degree{display:grid;justify-items:center;align-content:center;gap:3px;background:transparent;border-color:var(--line);padding:4px 12px}
+.quinta-studio .degree b{font:500 15px Inter,'Segoe UI',sans-serif!important;margin:0!important}
+.quinta-studio .degree small{display:none}.quinta-studio .degree span{font-size:10px}
+.quinta-studio .degree-preview{top:5px;right:3px;font-size:10px;opacity:.65}
+.quinta-studio .editor>.sectiontitle{margin-bottom:9px;flex-wrap:wrap}
+.quinta-studio .editor h2 button{min-height:23px;min-width:24px;margin-right:6px;background:transparent}
+.quinta-studio .editor>.sectiontitle>.local-history{display:none!important}
+.quinta-studio #randomProgression{background:transparent;border-color:transparent;font-size:12px;white-space:normal}
+.quinta-studio .editor #chords{margin:0 0 15px;min-height:0;gap:6px;padding-bottom:3px}
+.quinta-studio .editor #chords .chord{
+ flex:1 0 100px;max-width:none;padding:10px 12px;background:var(--panel);
+ border:1px solid var(--line);border-radius:6px;min-height:83px;
+}
+.quinta-studio .editor #chords .chord.active{background:#eaf0dd;border-color:#708751}
+.quinta-studio .editor #chords .chord b{font-size:23px;font-weight:500;margin:4px 0}
+.quinta-studio .editor #chords .chord small{font-size:10px}
+.quinta-studio .recognized-chords{margin:0 0 6px}
+.quinta-studio .canvas-caption{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:13px;letter-spacing:0;padding:0;margin:2px 0 5px;flex-wrap:wrap}
+.quinta-studio .canvas-caption>span:nth-of-type(2){display:none}
+.quinta-studio .canvas-caption .studio-controls{margin:0 0 0 auto}
+.quinta-studio .notes-options,.quinta-studio .progression-options{position:relative;font-size:11px}
+.quinta-studio .notes-options>summary,.quinta-studio .progression-options>summary{cursor:pointer;padding:5px;color:var(--muted)}
+.quinta-studio .notes-options .studio-menu-content{left:0;right:auto;min-width:min(245px,70vw)}
+.quinta-studio .notes-options .edit-disclosure[open]>div{position:static;max-height:220px;background:transparent;border:0;padding:0;box-shadow:none}
+.quinta-studio #rollwrap{height:clamp(210px,29vh,340px)!important;background:#f1f2ec}
+.quinta-studio .editor.expanded{position:fixed;overflow:auto;background:var(--bg);padding:18px;inset:12px;z-index:40}
+.quinta-studio .editor.expanded #rollwrap{height:55vh!important}
+.quinta-studio #roll .key{background:#fcfcfa;color:#455344;border-color:#dde1d6}
+.quinta-studio #roll .key.black{background:#e8ebe2;color:#465342}
+.quinta-studio #roll .key.scale-key{background:#dcebcf}
+.quinta-studio #roll .beatline.subdivision{border-color:#e3e6dc}
+.quinta-studio #roll .beatline.beat{border-color:#dce0d5}
+.quinta-studio #roll .beatline.bar{border-color:#c7cfc0;border-left-width:1px}
+.quinta-studio #roll .note{background:#789354;border-color:#789354;color:#151e10}
+.quinta-studio #roll .note.selected,.quinta-studio #roll .note.picked{background:var(--lime);border-color:#9db66d;box-shadow:none}
+.quinta-studio #playhead{background:#344a27}
+.quinta-studio #loopRuler{height:25px;background:var(--bg);color:var(--muted)}
+.quinta-studio .loop-bracket{background:#e2e9d5;border-color:#93a77e;top:13px;height:10px;color:#425235}
+.quinta-studio .loop-handle{background:#93a77e}
+.quinta-studio .performance-options{margin-top:8px;padding-top:0;border:0}
+.quinta-studio .inspector{
+ grid-column:1/-1;height:auto;max-height:none;overflow:visible;
+ border:0;border-top:1px solid var(--line);border-radius:0;background:var(--panel);
+ padding:12px 20px;
+}
+.quinta-studio .inspector>.sectiontitle{display:none}
+.quinta-studio .inspector-quick{
+ display:grid;width:auto;grid-template-columns:minmax(120px,.65fr) minmax(220px,2fr) auto;
+ align-items:center;gap:16px;margin:0;padding:0;border:0;
+}
+.quinta-studio .inspector-quick> .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+.quinta-studio .inspector #chordname{font-size:23px;margin:0;color:var(--ink)}
+.quinta-studio .inspector #chordname .chord-degree-select{font:500 19px Inter,'Segoe UI',sans-serif;color:var(--ink);background:var(--paper);padding:5px}
+.quinta-studio .inspector #notes{margin:5px 0 0;min-height:0}
+.quinta-studio .inspector-more{color:var(--ink);font-size:12px}
+.quinta-studio .inspector-more[open]{grid-column:1/-1;padding-top:8px;border-top:1px solid var(--line)}
+.quinta-studio .inspector-group>h3,.quinta-studio .advanced-harmony summary{color:var(--ink)}
+.quinta-studio .inspector-more>.inspector-group{display:inline-block;vertical-align:top;width:calc(33.33% - 12px);margin-right:8px}
+.quinta-studio .studio-dock{display:flex;position:relative;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);background:var(--panel);padding:8px 20px;border-radius:0 0 12px 12px}
+.quinta-studio .studio-dock>button,.quinta-studio .studio-mixer>summary{border:1px solid var(--line);border-radius:5px;background:var(--paper);padding:6px 10px;color:var(--ink)}
+.quinta-studio .studio-mixer{margin:0;border:0}.quinta-studio .dock-hint{display:none}
+.studio-status{margin-left:auto;color:var(--muted);font-size:11px}
+.quinta-studio .studio-menu>summary,.quinta-studio .studio-menu-content,.quinta-studio .preset-browser>summary,
+.quinta-studio .preset-categories,.quinta-studio .preset-category>.preset-items,
+.quinta-studio .session-dialog,.quinta-studio .mixer-strip .fx-controls,.quinta-studio .mixer-strip .arp-controls,
+.quinta-studio .preset-categories .preset-category>summary,.quinta-studio .preset-categories .preset-choice button{
+ background:var(--paper);color:var(--ink);border-color:var(--line);
+}
+.quinta-studio button[aria-pressed=true]:not(.channel-select),.quinta-studio .arrange-takes button[aria-pressed=true]{color:var(--ink);background:#eaf0dd;border-color:#708751}
+.quinta-studio .edit-disclosure,.quinta-studio .library>details>summary{color:var(--muted)}
+.quinta-studio .studio-dock .channels{
+ position:static!important;max-height:none!important;background:var(--panel)!important;
+ border:0!important;box-shadow:none;overflow:visible!important;padding:10px 0 0!important;
+}
+.quinta-studio .studio-mixer[open]{flex-basis:100%}
+.quinta-studio .studio-dock .mixer-strip,.quinta-studio .studio-dock .mixer-strip>*{
+ background:var(--panel);color:var(--ink);border-color:var(--line);
+}
+.quinta-studio .studio-dock .mixer-strip .channel-select,.quinta-studio .studio-dock .mixer-strip>details>summary,
+.quinta-studio .studio-dock .mixer-strip>.loop-strip-header,.quinta-studio .studio-dock .mixer-strip .mixer-actions button{background:#eff1e8;color:var(--ink);border-color:var(--line)}
+.quinta-studio .studio-dock .mixer-strip .channel-select[aria-pressed=true],
+.quinta-studio .studio-dock .loop-choice[open]>summary{background:#e3eccf}
+.quinta-studio .studio-dock .mixer-knobs>label,.quinta-studio .studio-dock .mixer-knobs output,
+.quinta-studio .studio-dock .mixer-volume output,.quinta-studio .studio-dock .mixer-volume-scale{color:var(--muted)!important}
+.quinta-studio .studio-dock .mixer-knobs .reverb-knob{background:#e3e8db}
+.quinta-studio .studio-dock .mixer-knobs .reverb-knob:after{background:#526a38}
+@media(max-width:850px){
+ .quinta-studio main{width:calc(100% - 16px);margin:8px auto}
+ .quinta-studio main>header,.quinta-studio main>.toolbar{padding:10px 12px}
+ .quinta-studio main>header{flex-wrap:wrap}
+ .quinta-studio .workspace{grid-template-columns:105px minmax(0,1fr)}
+ .quinta-studio .editor{padding:12px}
+ .quinta-studio .arrange-heading>label{margin-left:0}
+ .quinta-studio .degrees #degrees{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ .quinta-studio main{width:100%;margin:0;border:0;border-radius:0}
+ .quinta-studio .workspace{display:block}
+ .studio-rail{padding:5px 9px;display:flex;align-items:center;border-right:0;border-bottom:1px solid var(--line)}
+ .studio-rail .rail-label{display:none}
+ .quinta-studio .studio-rail .quick-channels{display:flex;flex-direction:row;overflow:auto;flex:1}
+ .quinta-studio .studio-rail button{width:auto;min-width:0;flex:none}
+ .track-preview,.track-sound{display:none}
+ .quinta-studio .inspector-quick{grid-template-columns:1fr}
+ .quinta-studio .inspector-more>.inspector-group{display:block;width:auto}
+}
+.quinta-studio>aside[hidden]{display:none!important}
+.quinta-studio #roll{--roll-row:#e0e4d9}
+.quinta-studio #roll .chord-focus{background:#cbe789;border-color:#b5ce83}
+.quinta-studio label input[type=number],.quinta-studio label select{color:var(--ink)}
+.quinta-studio .notes-options .performance-options{
+ display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:8px;border-top:1px solid var(--line)
+}
+.quinta-studio .notes-options .performance-options select{width:100%;max-width:100%}
+.quinta-studio .notes-options .transpose-tools label{display:inline-flex;align-items:center;gap:5px}
+.quinta-studio .canvas-caption{margin-top:0;margin-bottom:7px}
+.quinta-studio .editor>.loop-panel{margin-top:0}
+.quinta-studio .editor #rollwrap{border-color:var(--line)}
+.quinta-studio .studio-dock .mixer-strip .mixer-actions .channel-delete{color:#8c4338}
+@media(min-width:851px){
+ .quinta-studio main{margin:10px auto}
+ .quinta-studio main>header{min-height:64px;padding-block:12px}
+ .quinta-studio main>.toolbar{min-height:54px;padding-block:8px}
+ .quinta-studio .editor{padding-block:14px 12px}
+ .quinta-studio .editor>.degrees{margin-bottom:13px}
+ .quinta-studio .editor #chords{margin-bottom:10px}
+}
+.quinta-studio .detail-heading>button{color:#854236}
+.quinta-studio .studio-rail button[aria-pressed=true]{background:var(--paper);border-color:#bcc8a9}
+.quinta-studio .canvas-caption .studio-controls #grid{order:-1}
+.quinta-studio .studio-dock .mixer-frame{min-width:0;display:flex;gap:5px}
+.quinta-studio .studio-dock #trackList{display:flex;flex-direction:row;flex-wrap:nowrap;width:max-content}
+.quinta-studio .studio-dock .channel-row.mixer-strip{width:148px;min-width:148px}
+.quinta-studio .studio-dock .loop-strip{width:74px;min-width:74px}
+@media(max-height:900px){.quinta-studio #rollwrap{height:clamp(195px,26vh,245px)!important}.quinta-studio .editor.expanded #rollwrap{height:55vh!important}}
