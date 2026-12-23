@@ -90,3 +90,9 @@ Para validar localmente ejecutá `npm run launcher:verify` y `npm run test:ci` e
 ## Instaladores de prueba
 
 En GitHub Actions, abrí la ejecución de CI de QUINTA correspondiente al commit y descargá el artefacto QUINTA-Windows-x64 desde Artifacts. Requiere iniciar sesión en GitHub. El ZIP incluye el instalador y SHA256SUMS para verificarlo. Los artefactos de prueba duran 14 días y no crean un GitHub Release.
+
+### Detección de versión en LUNA Launcher
+
+LUNA lee `ProductVersion` de `QUINTA.exe`. La compilación Windows conserva los recursos de versión de QUINTA y omite la firma cuando no hay certificado configurado. `node verify-package.cjs` comprueba que el nombre y la versión del ejecutable coinciden con `package.json`.
+
+LUNA consulta las versiones estables de GitHub Releases. Subir código a `main` y generar un artefacto de CI permite probar el instalador, pero la versión disponible en LUNA cambia al publicar un release con el instalador y `SHA256SUMS`.

@@ -2,6 +2,16 @@ const asar=require('@electron/asar');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
 const resources=process.argv[2]||path.join('release','win-unpacked','resources');
+if(process.platform==='win32'&&!process.argv[2]){
+ const executable=path.resolve(resources,'..','QUINTA.exe');
+ const info=JSON.parse(require('node:child_process').execFileSync('powershell.exe',[
+  '-NoProfile','-NonInteractive','-Command',
+  '$v=[System.Diagnostics.FileVersionInfo]::GetVersionInfo($env:QUINTA_VERSION_FILE); @{version=$v.ProductVersion;name=$v.ProductName} | ConvertTo-Json -Compress'
+ ],{encoding:'utf8',env:{...process.env,QUINTA_VERSION_FILE:executable}}));
+ const expected=require('./package.json').version;
+ assert([expected,expected+'.0'].includes(info.version),'LUNA reads ProductVersion from QUINTA.exe: '+info.version);
+ assert.equal(info.name,'QUINTA','Unexpected Windows product name');
+}
 const archive=path.join(resources,'app.asar');
 const files=asar.listPackage(archive).map(name=>name.replaceAll('\\','/'));
 for(const name of ['index.html','app.js','studio.js','session.js','harmony.js','plugg.js','techno.js','instruments.js','inspector.js','transport.js','loop-editor.js','style.css','studio.css','desktop/main.cjs','desktop/preload.cjs','desktop/max-for-live.cjs','max-for-live.js','arranger.js','melody-import.js','ableton/QUINTA MIDI/quinta-engine.js']){

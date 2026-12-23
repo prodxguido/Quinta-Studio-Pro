@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "com.quinta.studio",
   "name": "QUINTA",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "repository": {
     "provider": "github",
     "owner": "prodxguido",
@@ -16,14 +16,19 @@
       "installer": {
         "type": "nsis",
         "asset": "QUINTA-Setup-{version}-x64.exe",
-        "silentArgs": ["/S"],
+        "silentArgs": [
+          "/S"
+        ],
         "scope": "user",
         "requiresAdmin": false,
         "notes": "El instalador configura también la integración con Ableton. Cerrá QUINTA y Live antes de actualizar."
       },
       "detection": {
         "type": "windows-uninstall-registry",
-        "hives": ["HKCU", "HKLM"],
+        "hives": [
+          "HKCU",
+          "HKLM"
+        ],
         "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall",
         "displayName": "QUINTA",
         "versionValue": "DisplayVersion",

@@ -5,18 +5,18 @@ const root=fs.mkdtempSync(path.join(__dirname,'.build-cache','midi-install-'));
 const documents=path.join(root,'Documents con espacios ñ'),resources=path.join(root,'resources','ableton');
 fs.mkdirSync(resources,{recursive:true});fs.cpSync(path.join(__dirname,'ableton','QUINTA MIDI'),path.join(resources,'QUINTA MIDI'),{recursive:true});
 fs.copyFileSync('ableton/Install-MidiDevice.ps1',path.join(resources,'Install-MidiDevice.ps1'));
-const context={documents,resources,version:'0.7.0'};
+const context={documents,resources,version:'0.7.1'};
 function install(extra=[],ok=true){const p=spawnSync('powershell.exe',['-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',path.join(resources,'Install-MidiDevice.ps1'),'-DocumentsPath',documents,...extra],{encoding:'utf8',windowsHide:true});if(ok)assert.equal(p.status,0,p.stderr||p.stdout);else assert.notEqual(p.status,0);return p;}
 (async()=>{
  assert.equal(status(context).installed,false);
- install();let state=status(context);assert(state.installed);assert.equal(state.version,'0.7.0');assert.equal(state.directory,path.join(documents,'Ableton','User Library',RELATIVE));
+ install();let state=status(context);assert(state.installed);assert.equal(state.version,'0.7.1');assert.equal(state.directory,path.join(documents,'Ableton','User Library',RELATIVE));
  for(const name of FILES)assert.deepEqual(fs.readFileSync(path.join(state.directory,name)),fs.readFileSync(path.join(resources,'QUINTA MIDI',name)));
  console.log('PASS default install, Unicode paths, manifest and hashes');
  fs.appendFileSync(path.join(state.directory,'quinta-ui.js'),'\n// edited copy');assert.deepEqual(status(context).changed,['quinta-ui.js']);
  install();state=status(context);assert(state.installed);const record=JSON.parse(fs.readFileSync(path.join(documents,'Ableton','QUINTA-midi-install.json')));assert(fs.readFileSync(path.join(record.backupPath,'quinta-ui.js'),'utf8').includes('// edited copy'));
  console.log('PASS repair preserves previous files in backup');
  const custom=path.join(root,'Biblioteca personalizada');install(['-LibraryPath',custom]);state=status(context);assert.equal(state.libraryPath,custom);
- install(['-Version','0.7.1']);assert.equal(status(context).libraryPath,custom);assert.equal(status(context).version,'0.7.1');assert(status(context).updateAvailable);
+ install(['-Version','0.7.2']);assert.equal(status(context).libraryPath,custom);assert.equal(status(context).version,'0.7.2');assert(status(context).updateAvailable);
  console.log('PASS custom User Library is retained on subsequent update');
  const oldManifest=fs.readFileSync(path.join(documents,'Ableton','QUINTA-midi-install.json'));
  fs.renameSync(path.join(resources,'QUINTA MIDI','quinta-engine.js'),path.join(resources,'QUINTA MIDI','quinta-engine.missing'));

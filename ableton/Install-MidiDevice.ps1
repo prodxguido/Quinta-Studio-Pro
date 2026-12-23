@@ -2,7 +2,7 @@
 param(
     [Parameter(Mandatory)][string]$DocumentsPath,
     [string]$LibraryPath,
-    [string]$Version = '0.7.0'
+    [string]$Version = '0.7.1'
 )
 $ErrorActionPreference = 'Stop'
 function Get-QuintaHash([string]$FilePath) {

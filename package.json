@@ -1,6 +1,6 @@
 {
   "name": "quinta-studio",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "QUINTA — estudio de progresiones y edición MIDI",
   "author": "QUINTA",
   "private": true,
@@ -94,7 +94,7 @@
     ],
     "win": {
       "target": "nsis",
-      "signAndEditExecutable": false
+      "signExecutable": false
     },
     "mac": {
       "category": "public.app-category.music",
