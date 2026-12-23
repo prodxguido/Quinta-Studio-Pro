@@ -12,7 +12,7 @@ function resetSession(){
  $('sound').value='triangle';$('pattern').value='block';$('human').checked=false;$('loop').checked=true;
  $('preset').value='';$('grid').value='0.25';previewNotes=true;scaleVisible=false;
  $('previewNotes').textContent='♫ Escucha: sí';$('previewNotes').setAttribute('aria-pressed','true');$('scaleNotes').setAttribute('aria-pressed','false');
- render();fit();sessionDialog.close();toast('Nueva sesión lista.');
+ render();document.querySelector('.voice-record-disclosure')?.removeAttribute('open');if(typeof markProjectSaved==='function')markProjectSaved();fit();sessionDialog.close();toast('Nueva sesión lista.');
 }
 sessionButton.onclick=()=>{$('sessionStatus').textContent='';sessionDialog.showModal()};$('sessionCancel').onclick=()=>sessionDialog.close();$('sessionDiscard').onclick=resetSession;
 $('sessionSave').onclick=async()=>{

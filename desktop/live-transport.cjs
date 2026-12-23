@@ -17,12 +17,13 @@ async function sendToLive(payload,{bootstrapPort=9010,receiverPort=9009,ackWait=
  const check=()=>{if(socketError)throw socketError;let m;while((m=statuses.shift())){if(m.stage==='error')throw Error(m.detail);if(m.stage==='done'||m.stage==='ready')return m}return null};
  try{
   await new Promise((resolve,reject)=>{socket.once('error',reject);socket.bind(0,'127.0.0.1',resolve)});
-  let ready=false;
+  let ready=false,capability='';
   for(let i=0;i<80&&!ready;i++){
    if(i%4===0)await send(packet('/quinta_bootstrap','ss',[id,'2']),bootstrapPort);
-   await pause(250);const m=check();ready=m?.stage==='ready';
+   await pause(250);const m=check();ready=m?.stage==='ready';if(ready)capability=m.detail;
   }
   if(!ready)throw Error('Sin confirmación del receptor en 20 s. Revisá Control Surface QUINTA y Log.txt de Live.');
+  if(payload.audio?.length&&capability!=='quinta-live-v3')throw Error('El receptor de Live no admite audio. Actualizá la integración QUINTA, reiniciá Live y volvé a intentar.');
   // Retry the same transaction: Max caches terminal results and never imports it twice.
   for(let attempt=0;attempt<3;attempt++){
    for(let i=0;i<chunks.length;i++){await send(packet('/quinta','siis',[id,i,chunks.length,chunks[i]]),receiverPort);await pause(2)}

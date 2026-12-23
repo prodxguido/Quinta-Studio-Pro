@@ -6,6 +6,7 @@
   if(!document.querySelector('.edit-disclosure')||!document.querySelector('.advanced-harmony')||!document.querySelector('.arrange-panel')||!document.querySelector('.mixer-frame')||!document.querySelector('.quick-channels'))return false;
   document.body.classList.add('quinta-studio');
   const css=document.createElement('link');css.rel='stylesheet';css.href='studio-shell.css';css.onload=()=>requestAnimationFrame(()=>fit());document.head.append(css);
+  const arcade=document.createElement('link');arcade.rel='stylesheet';arcade.href='arcade.css';arcade.onload=()=>requestAnimationFrame(()=>fit());document.head.append(arcade);
   const header=main.querySelector('header'),actions=header.querySelector('.actions');
   const brand=document.createElement('div');brand.className='studio-brand';brand.innerHTML='<strong>QUINTA <span>/</span></strong><span>HARMONIC STUDIO</span>';header.prepend(brand);
   function menu(title,ids){const details=document.createElement('details');details.className='studio-menu';const summary=document.createElement('summary');summary.textContent=title;const content=document.createElement('div');content.className='studio-menu-content';details.append(summary,content);actions.prepend(details);ids.forEach(id=>{const node=document.getElementById(id);if(node)content.append(node)});return details;}
@@ -123,7 +124,31 @@
   };
   new MutationObserver(updateView).observe(document.getElementById('trackList'),{childList:true,subtree:true});updateView();
   document.querySelector('body > aside')?.setAttribute('hidden','');
+  // A single screen owns transport, harmony settings and the note editor.
+  // Move live nodes so listeners, keyboard behavior and saved state stay intact.
+  workspace.prepend(toolbar);
+  const digitalRoll=document.createElement('section');digitalRoll.className='digital-roll';
+  digitalRoll.setAttribute('aria-label','Pantalla de notas y loop');
+  const rollViewport=document.getElementById('rollwrap');
+  const loopControls=editor.querySelector('.loop-panel');
+  caption.before(digitalRoll);digitalRoll.append(caption,loopControls,rollViewport);
   mixer.addEventListener('toggle',()=>{if(mixer.open)requestAnimationFrame(()=>mixer.querySelector('.channels').scrollTop=0)});
+  // Read the existing playhead; presentation never schedules or changes audio.
+  const reflectChordPlayback=()=>{
+   const head=document.getElementById('playhead');
+   const beat=playing&&head&&!head.hidden?(parseFloat(head.style.left)-52)/unit:-1;
+   let offset=0;
+   [...document.getElementById('chords').children].forEach((card,i)=>{
+    const duration=state.chords[i]?.duration||0;
+    card.classList.toggle('is-sounding',beat>=offset&&beat<offset+duration);
+    offset+=duration;
+   });
+   document.body.classList.toggle('arcade-playing',playing);
+  };
+  const playbackObserver=new MutationObserver(reflectChordPlayback);
+  playbackObserver.observe(document.getElementById('roll'),{subtree:true,attributes:true,attributeFilter:['style','hidden'],childList:true});
+  playbackObserver.observe(playButton,{childList:true});
+  window.addEventListener('pagehide',()=>playbackObserver.disconnect(),{once:true});
   return true;
  }
  const timer=setInterval(()=>{if(install())clearInterval(timer)},50);

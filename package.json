@@ -8,6 +8,9 @@
   "scripts": {
     "start": "electron .",
     "test:audio": "electron test-sound-design.cjs",
+    "test:recording": "electron test-recording.cjs",
+    "test:close": "electron test-close-guard.cjs",
+    "test:arcade": "electron test-arcade.cjs",
     "test:ableton": "node test-ableton.cjs",
     "build:midi": "node \"ableton/QUINTA MIDI/build.cjs\"",
     "test:midi": "node test-quinta-midi.cjs",
@@ -19,7 +22,7 @@
     "predist": "npm run build:midi",
     "predist:mac": "npm run build:midi",
     "test:install": "node test-midi-install.cjs",
-    "test:ci": "npm test && npm run test:midi && npm run test:install && npm run test:ableton && node test-studio.cjs && node test-editing.cjs && npm run test:audio && node test-progression-destination.cjs",
+    "test:ci": "npm test && npm run test:midi && npm run test:install && npm run test:ableton && node test-studio.cjs && node test-editing.cjs && npm run test:audio && npm run test:recording && npm run test:close && node test-progression-destination.cjs",
     "launcher:verify": "node scripts/verify-launcher.cjs"
   },
   "build": {
@@ -31,6 +34,8 @@
     "files": [
       "workflow.js",
       "studio-shell.js",
+      "audio-timeline.js",
+      "close-guard.js",
       "sound-design.js",
       "project-save.js",
       "editing-tools.js",
@@ -43,6 +48,7 @@
       "melody-import.js",
       "ableton/QUINTA MIDI/quinta-engine.js",
       "assets/loops/**",
+      "assets/arcade/**",
       "!assets/loops/**/*.asd",
       "index.html",
       "*.css",
@@ -58,10 +64,16 @@
       "transport.js",
       "loop-editor.js",
       "desktop/**",
+      "!desktop/asio-host.cs",
+      "!desktop/asio-host.exe",
       "package.json",
       "max-for-live.js"
     ],
     "extraResources": [
+      {
+        "from": "desktop/asio-host.exe",
+        "to": "asio-host.exe"
+      },
       {
         "from": "ableton",
         "to": "ableton",

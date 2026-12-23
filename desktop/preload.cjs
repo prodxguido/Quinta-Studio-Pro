@@ -1,2 +1,4 @@
 const {contextBridge,ipcRenderer}=require('electron');
+contextBridge.exposeInMainWorld('quintaClose',{onRequest:callback=>ipcRenderer.on('request-close',()=>callback()),resolve:allow=>ipcRenderer.send('resolve-close',allow===true)});
+contextBridge.exposeInMainWorld('quintaAsio',{request:request=>ipcRenderer.invoke('quinta-asio',request)});
 contextBridge.exposeInMainWorld('quintaDesktop',{maxForLive:action=>ipcRenderer.invoke('max-for-live',action),projectFiles:request=>ipcRenderer.invoke('project-files',request),dragMidi:bytes=>ipcRenderer.send('drag-midi',Array.from(bytes)),sendToLive:payload=>ipcRenderer.invoke('send-to-live',payload),checkForUpdates:()=>ipcRenderer.invoke('update-check'),downloadUpdate:()=>ipcRenderer.invoke('update-download'),installUpdate:()=>ipcRenderer.invoke('update-install'),onUpdateStatus:callback=>ipcRenderer.on('update-status',(_event,status)=>callback(status))});

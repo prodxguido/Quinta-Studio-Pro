@@ -1,0 +1,202 @@
+/* QUINTA Arcade. Static Blender keycaps use the supplied 108px nine-slice.
+   Original housing/frame/glass use their own asymmetric source slices. */
+@font-face{font-family:QuintaArcade;src:url('assets/arcade/MixRefesArcade.ttf') format('truetype');font-display:swap}
+body.quinta-studio{--bg:#101c22;--panel:#15272e;--paper:#192d35;--line:#3b555b;--muted:#a5b9b9;--ink:#f1eee0;--lime:#83d5eb;--olive:#79cbdf;color-scheme:dark;background:radial-gradient(ellipse at 50% 0,#344047,#141c22 80%);color:var(--ink);font-family:'Segoe UI',sans-serif}
+.quinta-studio main{width:calc(100% - 32px);max-width:1700px;margin:16px auto;padding:3px 8px 5px;border:22px solid transparent;border-image:url('assets/arcade/console-housing.png') 170 180 fill stretch;background:transparent;border-radius:35px;box-shadow:0 24px 65px #0008;isolation:isolate}
+.quinta-studio main>header{padding:6px 8px 14px;min-height:62px;border-color:#938672;color:#27343c;gap:18px}
+.quinta-studio .studio-brand strong{font:30px QuintaArcade,monospace;letter-spacing:2px;color:#152e40;white-space:nowrap;text-shadow:0 1px #fff}
+.quinta-studio .studio-brand strong span{color:#e57427}
+.quinta-studio .studio-brand>span{display:block;color:#596260;font:9px QuintaArcade,monospace;letter-spacing:1.3px;margin-top:5px}
+.quinta-studio .studio-project{border-color:#a79d8e}.quinta-studio .studio-project strong{font-size:13px}.quinta-studio .studio-project span{color:#536066}
+.quinta-studio main>header .actions{gap:8px;flex-wrap:wrap}
+.quinta-studio main>.toolbar{background:transparent;border-color:#a99b87;padding:10px 8px 13px;gap:12px;flex-wrap:wrap;color:#27343c}
+.quinta-studio .toolbar>label{color:#39494e;font:10px QuintaArcade,monospace;letter-spacing:0;gap:7px}
+.quinta-studio .studio-position,.quinta-studio .studio-signature{color:#25434d;font:14px QuintaArcade,monospace}
+.quinta-studio .toolbar .preset-browser{min-width:136px}
+.quinta-studio button,.quinta-studio select,.quinta-studio input{border-radius:4px;background:#172b33;color:var(--ink);border-color:var(--line);min-height:32px;font-family:'Segoe UI',sans-serif}
+.quinta-studio button:hover{background:#29444e;border-color:#83d5eb}.quinta-studio button:disabled{opacity:.55;cursor:not-allowed}
+.quinta-studio :focus-visible{outline:3px solid #ffbd65;outline-offset:3px}
+.quinta-studio input[type=checkbox]{accent-color:#70cce9}
+/* Only principal actions are physical keys. Labels stay live text. */
+.quinta-studio :is(#save,#sendLive,#export,#play,.arrange-launch button,.studio-dock>button){--cap:ivory;border:10px solid transparent;border-image-source:url('assets/arcade/ivory-normal.png');border-image-slice:108 fill;border-image-repeat:stretch;background:transparent;color:#172d3b;font:11px/1.25 QuintaArcade,'Segoe UI',sans-serif;padding:3px 7px;min-height:38px;text-shadow:0 1px #ffffff55;box-shadow:0 3px 3px #0003}
+.quinta-studio :is(#save,#sendLive,#export,#play,.arrange-launch button,.studio-dock>button):hover{border-image-source:url('assets/arcade/ivory-hover.png');background:transparent}
+.quinta-studio :is(#save,#sendLive,#export,#play,.arrange-launch button,.studio-dock>button):active{border-image-source:url('assets/arcade/ivory-pressed.png')}
+.quinta-studio :is(#save,#sendLive,#export,#play,.arrange-launch button,.studio-dock>button)[aria-pressed=true]{border-image-source:url('assets/arcade/ivory-active.png')}
+.quinta-studio :is(#save,#sendLive,#export,#play,.arrange-launch button,.studio-dock>button):disabled{border-image-source:url('assets/arcade/ivory-disabled.png');opacity:1;color:#59626a}
+.quinta-studio #play{width:64px;min-width:64px;min-height:43px;font-size:0;border-image-source:url('assets/arcade/orange-normal.png');color:#fff6e5}
+.quinta-studio #play:hover{border-image-source:url('assets/arcade/orange-hover.png')}.quinta-studio #play:active{border-image-source:url('assets/arcade/orange-pressed.png')}.quinta-studio #play[aria-label=Detener]{border-image-source:url('assets/arcade/orange-active.png')}.quinta-studio #play:disabled{border-image-source:url('assets/arcade/orange-disabled.png')}
+.quinta-studio #play:before{content:'▶';font:19px 'Segoe UI Symbol',sans-serif}.quinta-studio #play[aria-label=Detener]:before{content:'■'}
+.quinta-studio .arrange-launch button:first-child{border-image-source:url('assets/arcade/blue-normal.png');color:white;text-shadow:0 1px #183f89}
+.quinta-studio .arrange-launch button:first-child:hover{border-image-source:url('assets/arcade/blue-hover.png')}.quinta-studio .arrange-launch button:first-child:active{border-image-source:url('assets/arcade/blue-pressed.png')}.quinta-studio .arrange-launch button:first-child[aria-pressed=true]{border-image-source:url('assets/arcade/blue-active.png')}.quinta-studio .arrange-launch button:first-child:disabled{border-image-source:url('assets/arcade/blue-disabled.png')}
+/* One CRT, with a quiet reflection confined to its upper edge. */
+.quinta-studio .workspace{position:relative;display:grid;grid-template-columns:115px minmax(0,1fr) 245px;gap:0;margin:10px 0;border:22px solid transparent;border-image:url('assets/arcade/crt-frame.png') 160 190 fill stretch;border-radius:30px;background:#0b1920;overflow:visible}
+.quinta-studio .workspace:after{content:'';position:absolute;inset:-2px;z-index:4;pointer-events:none;border:20px solid transparent;border-image:url('assets/arcade/crt-reflections.png') 180 250 fill stretch;opacity:.16;border-radius:22px}
+.quinta-studio .studio-rail{background:transparent;border-color:#30464c;padding:18px 9px}
+.quinta-studio .rail-label{font:10px QuintaArcade,monospace;color:#9db4b8;padding:0 4px}
+.quinta-studio .studio-rail button{color:#b9cbd0;font-size:12px;padding:10px 5px;border-radius:3px}
+.quinta-studio .studio-rail button[aria-pressed=true]{color:#b8eaff;background:#183c50;border-color:#427d99}
+.quinta-studio .studio-rail button[aria-pressed=true]:before{color:#79dfff}.quinta-studio .track-sound{color:#a6babf;font-size:10px;line-height:1.4}.quinta-studio .track-preview{color:#68bad4}
+.quinta-studio .editor{background:transparent;padding:16px;min-width:0}
+.quinta-studio .studio-context{font:15px QuintaArcade,monospace;color:#f0ead5;letter-spacing:.5px;margin-bottom:14px}
+.quinta-studio .editor .arrange-launch{gap:6px}.quinta-studio .editor .arrange-panel{gap:8px;margin-bottom:14px}
+.quinta-studio #studioJump{width:130px;font-size:11px}
+.quinta-studio .degrees #degrees{gap:5px}.quinta-studio .degrees .degree-preview-wrap>.degree{background:#13272f;border-color:#35535c;height:56px;min-height:56px;color:#e4e9df;padding-inline:3px}
+.quinta-studio .degree b{font:500 17px 'Segoe UI',sans-serif!important}.quinta-studio .degree span{color:#93bac5;font-size:11px}.quinta-studio .degree-preview{color:#93cbd8;opacity:1;right:1px}
+.quinta-studio .editor>.sectiontitle h2{color:#99c6d1;font:11px QuintaArcade,monospace;letter-spacing:1px}
+.quinta-studio .editor #chords{gap:7px;margin:10px 0 15px;padding:2px 2px 5px;min-height:110px}
+.quinta-studio .editor #chords .chord{flex:1 0 122px;min-width:122px;min-height:102px;padding:14px 12px 20px;background:linear-gradient(#182e37,#102129);border:1px solid #3c5962;border-radius:4px;color:#f4efdc;box-shadow:inset 0 1px #ffffff08}
+.quinta-studio .editor #chords .chord b{font:500 29px/1.3 'Segoe UI','Cambria Math',sans-serif;margin:7px 0;white-space:nowrap;letter-spacing:0}
+.quinta-studio .editor #chords .chord small{font-size:11px;color:#b1c5c8}
+.quinta-studio .editor #chords .chord.active{background:linear-gradient(#163c54,#112c3b);border:2px solid #69caff;padding:13px 11px 19px;box-shadow:inset 0 0 18px #2684ae18}
+.quinta-studio .chord.active:before{content:'';position:absolute;left:10px;top:7px;width:16px;height:2px;background:#76d3ff}
+.quinta-studio .editor #chords .chord.is-sounding{box-shadow:inset 0 -4px #ffa23c,0 3px 12px #ff931522}
+.quinta-studio .chord.is-sounding:after{content:'● SONANDO';position:absolute;bottom:5px;right:8px;color:#ffb358;font:8px QuintaArcade,monospace}
+.quinta-studio #randomProgression{color:#b6d5df}.quinta-studio .canvas-caption{color:#9fbfc8;font-size:12px}
+.quinta-studio #rollwrap{background:#0c1b23;height:clamp(220px,30vh,360px)!important;border:1px solid #36505c;box-shadow:inset 0 3px 15px #0005}
+.quinta-studio #roll{--roll-row:#21353e}.quinta-studio #roll .beatline.subdivision{border-color:#1d3039}.quinta-studio #roll .beatline.beat{border-color:#2c424d}.quinta-studio #roll .beatline.bar{border-color:#4c6771}
+.quinta-studio #roll .key{background:#c4c9be;color:#253943;border-color:#869794}.quinta-studio #roll .key.black{background:#22363e;color:#b6c9c7}.quinta-studio #roll .key.scale-key{background:#a4c2c4;color:#18313d}
+.quinta-studio #roll .note{background:#75a9b4;border-color:#a4d0d5;color:#10242c}.quinta-studio #roll .note.selected,.quinta-studio #roll .note.picked{background:#8cdbff;border-color:#caeeff;color:#09212c}.quinta-studio #roll .chord-focus{background:#367292;border-color:#73c8f0}.quinta-studio #playhead{background:#ffab46;box-shadow:0 0 8px #ffac5477}
+.quinta-studio #loopRuler{background:#102129;color:#9ab9c1}.quinta-studio .loop-bracket{background:#24424e;border-color:#548da0;color:#c7e1e6}.quinta-studio .loop-handle{background:#73b0c4}
+/* Keep harmony editing next to the progression, including at 900px minimum. */
+.quinta-studio .inspector{grid-column:auto;background:#102129;border:0;border-left:1px solid #3b525a;padding:16px 14px;max-height:none;overflow:visible;border-radius:0 10px 10px 0}
+.quinta-studio .inspector>.sectiontitle{display:flex;margin-bottom:18px}.quinta-studio .inspector>.sectiontitle h2{font:11px QuintaArcade,monospace;color:#9fc4cf}
+.quinta-studio .inspector-quick{display:flex;flex-direction:column;align-items:stretch;gap:14px}.quinta-studio .inspector-quick>.pair{display:grid;grid-template-columns:1fr 1fr}
+.quinta-studio .detail-heading{flex-wrap:wrap;gap:6px}.quinta-studio .inspector #chordname{font:25px 'Segoe UI',sans-serif;color:#c6ecff}.quinta-studio .inspector #chordname .chord-degree-select{font:20px 'Segoe UI','Cambria Math',sans-serif;background:#183746;color:#c6ecff;max-width:100%}.quinta-studio .detail-heading>button{color:#e6b4a4;font-size:10px;padding:3px 6px}
+.quinta-studio .inspector #notes{color:#a9c4ca;line-height:1.6;font-size:12px}.quinta-studio .inspector label{color:#adc5cb;letter-spacing:.6px;font-size:9px}.quinta-studio .inspector-more{font-size:12px;color:#d8e8e7}.quinta-studio .inspector-more>summary{padding:9px 0;color:#a8d9e6;cursor:pointer}
+.quinta-studio .inspector-more>.inspector-group{display:block;width:100%;margin:10px 0;padding-top:12px}.quinta-studio .inspector-group>h3,.quinta-studio .advanced-harmony summary{color:#c0dbe0}.quinta-studio .inspector .pair{gap:6px}
+.quinta-studio .studio-dock{border:0;background:transparent;color:#283e47;padding:4px 8px 7px}.quinta-studio .studio-status{color:#405453;font:10px QuintaArcade,monospace;display:flex;align-items:center;gap:7px}.quinta-studio .studio-status:before{content:'';width:21px;height:21px;background:center/contain url('assets/arcade/led-green.png')}.quinta-studio.arcade-playing .studio-status:before{background-image:url('assets/arcade/led-amber.png')}
+.quinta-studio .studio-mixer>summary{background:#d5c6af;color:#243b47;border-color:#9b8b72;box-shadow:inset 0 1px #fff9;font:11px QuintaArcade,monospace;padding:11px}
+.quinta-studio .studio-menu>summary{background:#d9cdb9;color:#203946;border:1px solid #b3a58d;font-size:11px;box-shadow:inset 0 1px #fff8}
+.quinta-studio .studio-menu-content,.quinta-studio .preset-browser>summary,.quinta-studio .preset-categories,.quinta-studio .preset-category>.preset-items,.quinta-studio .preset-categories .preset-category>summary,.quinta-studio .preset-categories .preset-choice button{background:#172c35;color:#e1e9e1;border-color:#41616d}
+.quinta-studio .studio-menu-content{box-shadow:0 12px 30px #0008}.quinta-studio .session-dialog{background:#11232b;color:#e8ecdf;border:2px solid #b7a78e;box-shadow:0 20px 90px #000b}.quinta-studio dialog::backdrop{background:#08151cc9}.quinta-studio .session-dialog h2{color:#b6e0ed;font-family:QuintaArcade,monospace}
+.quinta-studio button[aria-pressed=true]:not(.channel-select),.quinta-studio .arrange-takes button[aria-pressed=true]{background:#214c60;color:#e0f5ff;border-color:#69b8dc}
+.quinta-studio .studio-dock .channels{background:#10232c!important;border-radius:8px;padding:12px!important}.quinta-studio .studio-dock .mixer-strip,.quinta-studio .studio-dock .mixer-strip>*{background:#18303a;color:#dae7e4;border-color:#3c5961}.quinta-studio .studio-dock .mixer-strip .channel-select,.quinta-studio .studio-dock .mixer-strip>details>summary,.quinta-studio .studio-dock .mixer-strip .mixer-actions button{background:#213d49;color:#d8e7e4}.quinta-studio .studio-dock .mixer-strip .channel-select[aria-pressed=true]{background:#245570}.quinta-studio .studio-dock .mixer-knobs>label,.quinta-studio .studio-dock .mixer-knobs output,.quinta-studio .studio-dock .mixer-volume output,.quinta-studio .studio-dock .mixer-volume-scale{color:#bdcfcf!important}.quinta-studio .studio-dock .mixer-knobs .reverb-knob{background:radial-gradient(circle at 40% 30%,#65767a,#1a242a);border-color:#92a3a2;box-shadow:0 3px 4px #0008}.quinta-studio .studio-dock .mixer-knobs .reverb-knob:after{background:#e9d8b7}
+.quinta-studio .editor.expanded{background:#0e222b}.quinta-studio .hint{color:#a9bfc2}.quinta-studio .lesson{background:#192d35}.quinta-studio .library>details>summary{color:#c0dce0}
+@media(min-width:1500px){.quinta-studio .workspace{grid-template-columns:130px minmax(0,1fr) 270px}.quinta-studio .editor #chords .chord b{font-size:32px}}
+@media(max-width:1150px){.quinta-studio main{width:calc(100% - 16px);margin:8px auto;border-width:15px;padding:2px 3px}.quinta-studio .workspace{grid-template-columns:85px minmax(0,1fr) 205px;border-width:15px}.quinta-studio .editor{padding:12px}.quinta-studio .inspector{padding:12px 10px}.quinta-studio .studio-brand strong{font-size:24px}.quinta-studio .studio-project{padding-left:10px}.quinta-studio .editor .arrange-launch button{font-size:9px;padding:2px 4px;border-width:8px}.quinta-studio .degree b{font-size:14px!important}.quinta-studio .toolbar .spacer{display:none}.quinta-studio main>.toolbar{gap:9px}.quinta-studio .inspector-quick>.pair{grid-template-columns:1fr}.quinta-studio .studio-rail{padding-inline:5px}.quinta-studio .rail-label{font-size:9px}}
+@media(max-width:850px){.quinta-studio .workspace{grid-template-columns:80px minmax(0,1fr)}.quinta-studio .inspector{grid-column:1/-1;border-left:0;border-top:1px solid #3b525a}.quinta-studio .inspector-quick{display:grid;grid-template-columns:1fr 1fr}.quinta-studio .inspector-more{grid-column:1/-1}.quinta-studio .inspector-quick>.pair{grid-template-columns:1fr 1fr}.quinta-studio .degrees #degrees{grid-template-columns:repeat(7,minmax(0,1fr))}.quinta-studio .studio-project{display:none}.quinta-studio main>header{flex-wrap:wrap}}
+@media(max-width:560px){.quinta-studio main{width:100%;margin:0;border-width:10px;border-radius:0}.quinta-studio .workspace{display:block;border-width:12px}.quinta-studio .studio-rail{display:flex;padding:5px;border-right:0;border-bottom:1px solid #3b525a}.quinta-studio .studio-rail .quick-channels{display:flex}.quinta-studio .editor{padding:10px 5px}.quinta-studio .degrees #degrees{grid-template-columns:repeat(4,minmax(0,1fr))}.quinta-studio .inspector-quick{display:flex}.quinta-studio main>header .actions{justify-content:flex-start}.quinta-studio .studio-brand{width:auto}.quinta-studio .studio-brand>span{font-size:8px}.quinta-studio .studio-dock{padding:4px 0}.quinta-studio .studio-status{margin-left:0}.quinta-studio #rollwrap{height:240px!important}}
+@media(prefers-reduced-motion:reduce){.quinta-studio *{scroll-behavior:auto!important;transition:none!important}}
+/* Compact the console without shrinking the musical type. */
+.quinta-studio .editor .arrange-launch button:first-child{border-image-source:url('assets/arcade/blue-normal.png')!important;color:#fff}
+.quinta-studio .editor .arrange-launch button:first-child:hover{border-image-source:url('assets/arcade/blue-hover.png')!important}
+.quinta-studio .editor .arrange-launch button:first-child:active{border-image-source:url('assets/arcade/blue-pressed.png')!important}
+.quinta-studio .editor .arrange-launch button:first-child[aria-pressed=true]{border-image-source:url('assets/arcade/blue-active.png')!important}
+.quinta-studio .editor .arrange-launch button:first-child:disabled{border-image-source:url('assets/arcade/blue-disabled.png')!important}
+.quinta-studio .toolbar #undo,.quinta-studio .toolbar #redo{color:#344b54;border-color:#9b9a88;background:#e2d6c2}
+.quinta-studio .toolbar #undo:disabled,.quinta-studio .toolbar #redo:disabled{color:#626961;opacity:.65}
+.quinta-studio .inspector-quick>.pair{grid-template-columns:1fr}
+@media(min-width:851px){.quinta-studio #rollwrap{height:clamp(195px,25vh,270px)!important}.quinta-studio main{margin-block:8px}.quinta-studio .editor #chords{min-height:95px;margin-block:6px 10px}.quinta-studio .editor #chords .chord{min-height:94px;padding-top:10px}.quinta-studio .editor #chords .chord.active{padding-top:9px}.quinta-studio .editor .arrange-panel{margin-bottom:10px}.quinta-studio .studio-context{margin-bottom:10px}}
+@media(min-width:851px) and (max-height:750px){.quinta-studio main{margin-block:4px;border-width:12px}.quinta-studio main>header{min-height:46px;padding-block:3px 7px}.quinta-studio main>.toolbar{padding-block:6px;gap:6px}.quinta-studio .workspace{margin-block:6px;border-width:12px}.quinta-studio .editor{padding:9px}.quinta-studio .studio-context{font-size:12px;margin-bottom:7px}.quinta-studio .editor .arrange-launch button{font-size:8px;border-width:7px;min-height:29px;padding:1px 2px}.quinta-studio .editor .arrange-panel{margin-bottom:7px}.quinta-studio .arrange-heading>label{margin-left:0}.quinta-studio #studioJump{width:104px}.quinta-studio .degrees .degree-preview-wrap>.degree{height:43px;min-height:43px}.quinta-studio .editor>.degrees{margin-bottom:8px}.quinta-studio .editor #chords .chord{min-width:106px;flex-basis:106px;min-height:88px}.quinta-studio .editor #chords .chord b{font-size:25px}.quinta-studio #rollwrap{height:175px!important}}
+/* Explicit focus also remains visible in embedded/hidden Electron surfaces. */
+.quinta-studio :is(button,select,input,summary):focus{outline:3px solid #ffbd65;outline-offset:3px}
+.quinta-studio .editor .arrange-launch button:first-child{color:#fff!important;text-shadow:0 1px 2px #082365}
+.quinta-studio .session-dialog .arrange-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.quinta-studio .session-dialog .arrange-heading>h2{display:block;font:18px QuintaArcade,monospace;color:#b9e3f0}
+.quinta-studio .session-dialog button{background:#1c3540;color:#edf1e6;border-color:#4c6972}
+.quinta-studio .session-dialog button:hover{background:#2b4c5a}
+.quinta-studio .session-dialog button:disabled{color:#9baeb1;background:#172a32}
+.quinta-studio .studio-dock .loop-strip>.loop-strip-header{background:#23404b;color:#d8e7e4;border-color:#3c5961}
+.quinta-studio .studio-dock .mixer-strip .mixer-actions .channel-delete{color:#ffc1a8}
+/* Digital instrument surface: every in-screen control shares the CRT language. */
+.quinta-studio .workspace>.toolbar{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:10px;position:relative!important;top:auto;padding:14px 16px;margin:0;background:linear-gradient(180deg,#112830,#0b1c24);border:0;border-bottom:1px solid #36565e;border-radius:10px 10px 0 0;z-index:12}
+.quinta-studio .workspace>.toolbar>label{color:#8caeb6;font:9px QuintaArcade,monospace;display:flex;align-items:center;gap:7px;letter-spacing:.3px}
+.quinta-studio .workspace>.toolbar :is(.studio-position,.studio-signature){color:#a2e9ee;font:13px Consolas,'Segoe UI',monospace;text-shadow:0 0 9px #72d5e54d}
+.quinta-studio .workspace .toolbar .spacer{display:block;flex:1}
+.quinta-studio :is(.workspace,.session-dialog,.studio-menu-content,.channels) :is(button,select,input:not([type=checkbox]):not([type=range]),summary){color:#bde8e9;background-color:#102830;border:1px solid #35565d;border-radius:2px;box-shadow:inset 0 1px #8ae6ea08;font-family:Consolas,'Segoe UI',monospace;text-shadow:none}
+/* Native selects retain their keyboard/search semantics; only their chrome changes. */
+.quinta-studio :is(.workspace,.session-dialog,.studio-menu-content,.channels) select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8ddbe1 50%),linear-gradient(135deg,#8ddbe1 50%,transparent 50%);background-position:calc(100% - 13px) 50%,calc(100% - 9px) 50%;background-size:4px 4px;background-repeat:no-repeat;padding:8px 25px 8px 10px;min-height:34px;font-size:12px;line-height:1.3}
+.quinta-studio select option{background:#10242c;color:#d0eeee;font-family:'Segoe UI',sans-serif}
+.quinta-studio :is(.workspace,.session-dialog,.studio-menu-content,.channels) :is(button,summary):hover{color:#e3ffff;background-color:#1a3d46;border-color:#65adb9;box-shadow:inset 0 0 12px #68d5e00a}
+.quinta-studio :is(.workspace,.session-dialog,.studio-menu-content,.channels) :is(button,summary):active{background-color:#255562;box-shadow:inset 0 2px 7px #0005}
+.quinta-studio :is(.workspace,.session-dialog,.studio-menu-content,.channels) button:disabled{color:#708f96;background-color:#12232a;border-color:#2e454c;opacity:.7}
+.quinta-studio :is(.workspace,.session-dialog,.studio-menu-content,.channels) button[aria-pressed=true]{color:#c4f7ff;background-color:#154258;border-color:#73d8f5}
+.quinta-studio .workspace :is(#play,#export,.arrange-launch button){border-image:none!important;border:1px solid #3b7182;background:#102b36;color:#bfeaf5!important;box-shadow:inset 0 0 12px #57c6e409;font:10px/1.4 QuintaArcade,'Segoe UI',sans-serif;text-shadow:0 0 8px #85e2ff25;padding:9px 12px;min-height:36px;border-radius:2px}
+.quinta-studio .workspace :is(#play,#export,.arrange-launch button):hover{background:#194253;border-color:#8bdeee;box-shadow:0 0 10px #65d5e318}
+.quinta-studio .workspace :is(#play,#export,.arrange-launch button):active{background:#255b6f;box-shadow:inset 0 2px 7px #0008}
+.quinta-studio .workspace :is(#play,#export,.arrange-launch button):disabled{background:#14252b;color:#6b8a93!important;border-color:#324b54;box-shadow:none}
+.quinta-studio .workspace .arrange-launch button:first-child{border-color:#5699b7;color:#d1f2ff!important;background-color:#173b50}
+.quinta-studio .workspace #play{font-size:0;width:48px;min-width:48px;min-height:38px;color:#ffb766!important;background:#34291f;border-color:#bc8047;text-shadow:0 0 10px #fca65255}
+.quinta-studio .workspace #play:hover{background:#503826;border-color:#ffc378}.quinta-studio .workspace #play:active{background:#67442a}.quinta-studio .workspace #play[aria-label=Detener]{background:#553821;box-shadow:inset 0 0 18px #ec7e2422,0 0 8px #ff9d2522}
+.quinta-studio .workspace #play:disabled{color:#827d6e!important;border-color:#4a4d46;background:#202b2d;box-shadow:none}
+.quinta-studio .workspace .toolbar #undo,.quinta-studio .workspace .toolbar #redo{font:11px Consolas,monospace;color:#a7cdd1;background:#10262e;border-color:#35515b;padding:7px}
+.quinta-studio .workspace .toolbar #undo:disabled,.quinta-studio .workspace .toolbar #redo:disabled{color:#6f8c93;opacity:.7}
+.quinta-studio .workspace .toolbar .preset-browser>summary{padding:9px 12px;background:#102830;color:#bcebef;font:11px QuintaArcade,monospace;min-height:34px;border-color:#35565d}
+.quinta-studio .workspace .inspector label{font:9px QuintaArcade,monospace;color:#8eafb7;letter-spacing:.2px}
+.quinta-studio .workspace .inspector :is(select,input){color:#bcecf0;background-color:#102830;font-family:Consolas,'Segoe UI',monospace}
+.quinta-studio .workspace .inspector #chordname .chord-degree-select{color:#c4edff;background-color:#133243;font:20px 'Segoe UI','Cambria Math',sans-serif;padding:8px 26px 8px 9px}
+.quinta-studio .workspace .inspector-more>summary,.quinta-studio .workspace .advanced-harmony>summary{padding:9px;font:10px QuintaArcade,monospace;color:#a8dce4}
+.quinta-studio :is(.workspace,.session-dialog) input[type=checkbox]{appearance:none;display:inline-block;width:14px;height:14px;min-height:14px;padding:0;margin:0 5px 0 0;vertical-align:middle;border:1px solid #56838c;border-radius:1px;background:#0c1d24;box-shadow:inset 0 0 0 3px #0c1d24}
+.quinta-studio :is(.workspace,.session-dialog) input[type=checkbox]:checked{background:#8ce3ee;border-color:#8ce3ee}
+.quinta-studio :is(.workspace,.session-dialog) input[type=range]{accent-color:#7bc9dc;background:transparent;box-shadow:none;border:0}
+.quinta-studio .workspace .degree{box-shadow:none}.quinta-studio .workspace .degree-preview{background:none;border:0;box-shadow:none;padding:2px;color:#92d7e1}
+.quinta-studio .workspace .studio-rail button[aria-pressed=true]{box-shadow:inset 2px 0 #74d4ef;background:#123746}
+.quinta-studio .workspace .studio-rail button{border-color:transparent;background:transparent}
+.quinta-studio .workspace .inspector-group>h3{font:10px QuintaArcade,monospace;color:#a4d5df}
+/* Piano roll, loop ruler and editing toolbar are one uninterrupted digital panel. */
+.quinta-studio .digital-roll{position:relative;min-width:0;margin-top:12px;background:#07171e;border:1px solid #3c616d;border-radius:5px;box-shadow:inset 0 2px 15px #0007,0 0 14px #66c8d307}
+.quinta-studio .digital-roll>.canvas-caption{margin:0;padding:9px 10px;gap:8px;border-bottom:1px solid #304e59;background:linear-gradient(#142d37,#10232d);font:10px QuintaArcade,monospace;color:#a4dae7}
+.quinta-studio .digital-roll .canvas-caption .studio-controls{gap:6px;flex-wrap:wrap}
+.quinta-studio .digital-roll .canvas-caption :is(button,select,summary){min-height:28px;font-size:10px;padding-block:5px;background-color:#0d222b;color:#a8dce4;border-color:#355864}
+.quinta-studio .digital-roll .notes-options>summary{padding:6px 9px}
+.quinta-studio .digital-roll .loop-panel{margin:0;padding:0;background:#0b1f29}
+.quinta-studio .digital-roll #loopRulerViewport{border:0;border-bottom:1px solid #356074}
+.quinta-studio .digital-roll #loopRuler{height:42px;background:linear-gradient(180deg,#0c202a,#102b35);color:#a3d8e2}
+.quinta-studio .digital-roll .loop-measure{top:4px;font:10px Consolas,monospace;color:#9bbecb;padding-left:5px;border-left:1px solid #466c7c;height:13px}
+.quinta-studio .digital-roll .loop-bracket{top:23px;height:16px;background:#244e5c77;border-top:1px solid #77d1e3;color:#a3e1ea;font:8px/14px QuintaArcade,monospace;letter-spacing:2px;box-shadow:0 -1px 6px #65dbf018}
+.quinta-studio .digital-roll .loop-handle{width:8px;background:#82dce9;box-shadow:0 0 7px #82dce955;border:1px solid #bcf3fa;border-radius:1px}
+.quinta-studio .digital-roll #rollwrap{border:0;border-radius:0 0 4px 4px;background:#07171f;box-shadow:none;height:clamp(260px,32vh,400px)!important;scrollbar-color:#426876 #0b1f28;scrollbar-width:thin}
+.quinta-studio .digital-roll #roll{--roll-row:#1d3541;background-color:#081a23}
+.quinta-studio .digital-roll #roll .beatline.subdivision{border-color:#112a35}.quinta-studio .digital-roll #roll .beatline.beat{border-color:#274652}.quinta-studio .digital-roll #roll .beatline.bar{border-color:#487180}
+.quinta-studio .digital-roll #roll .key{background:#102c38;color:#addbe7;border-bottom-color:#244551;border-right:1px solid #5b8a9a;font-family:Consolas,'Segoe UI',monospace;text-align:right;padding-right:9px!important;text-shadow:0 0 5px #7dd7e222;box-shadow:inset -3px 0 #1b4050}
+.quinta-studio .digital-roll #roll .key.black{background:#081d29;color:#7eabbc;box-shadow:inset -6px 0 #153342}
+.quinta-studio .digital-roll #roll .key.scale-key{background:#17465a;color:#c8f0f7;box-shadow:inset -3px 0 #6dcee5}
+.quinta-studio .digital-roll #roll .scale-band{background:#4ab0c50b}
+.quinta-studio .digital-roll #roll .note{background:#244c5b;border:1px solid #5ca0b2;color:#e0faff;border-radius:1px;box-shadow:inset 0 1px #9feaff22;font-family:Consolas,'Segoe UI',monospace;padding-left:6px;text-shadow:0 0 4px #a0e8ff55}
+.quinta-studio .digital-roll #roll .note.chord-focus{background:#235f7a;border-color:#80d7fa;box-shadow:inset 3px 0 #93e4ff,0 0 8px #69cfff18;color:#e4f9ff}
+.quinta-studio .digital-roll #roll .note.picked{background:#2f7899;border-color:#bbf0ff;box-shadow:inset 3px 0 #dcf7ff,0 0 8px #7bddff44;color:#fff}
+.quinta-studio .digital-roll #roll .note.ghost{background:#204350;border-color:#467786;opacity:.35}.quinta-studio .digital-roll #roll .note.muted{opacity:.24}
+.quinta-studio .digital-roll #roll .note:after{width:4px;background:#b1ecff30}
+.quinta-studio .digital-roll #roll .marquee{border:1px solid #89e2f4;background:#69d6ec18}
+.quinta-studio .digital-roll #playhead{width:2px;background:#ffc079;box-shadow:0 0 8px #ffae58aa}
+.quinta-studio .digital-roll .studio-menu-content{font-family:'Segoe UI',sans-serif;letter-spacing:0;z-index:30;background:#102831;border:1px solid #4b7887}
+.quinta-studio .digital-roll .studio-menu-content .performance-options{background:transparent}
+.quinta-studio .studio-menu-content :is(button,summary){white-space:normal}
+.quinta-studio .editor.expanded .digital-roll #rollwrap{height:55vh!important}
+@media(max-width:1150px){.quinta-studio .workspace>.toolbar{gap:8px;padding:10px}.quinta-studio .workspace .toolbar .spacer{display:none}.quinta-studio .workspace .arrange-launch button{font-size:8px;padding:7px 8px}.quinta-studio .workspace #export{font-size:9px;padding:8px}.quinta-studio .digital-roll>.canvas-caption{padding:7px;gap:5px}.quinta-studio .digital-roll .canvas-caption .studio-controls{margin-left:0}}
+@media(min-width:851px) and (max-height:750px){.quinta-studio .workspace>.toolbar{padding:8px;gap:7px}.quinta-studio .digital-roll #rollwrap{height:220px!important}.quinta-studio .workspace .arrange-launch button{min-height:28px;padding:5px;font-size:8px}}
+@media(max-width:560px){.quinta-studio .workspace>.toolbar{border-radius:0;padding:10px 6px;gap:8px}.quinta-studio .workspace .toolbar .preset-browser{min-width:110px;max-width:100%}.quinta-studio .digital-roll #rollwrap{height:260px!important}.quinta-studio .workspace #export{font-size:8px}.quinta-studio .digital-roll>.canvas-caption{font-size:9px}.quinta-studio .digital-roll .studio-controls{width:100%}}
+/* Center note glyphs in short rows without changing their musical hit boxes. */
+.quinta-studio .digital-roll #roll .note{display:flex;align-items:center;line-height:1;padding-block:0}
+.quinta-studio .workspace .degrees .degree-preview{border:0;background:transparent;box-shadow:none;min-height:20px;width:18px;padding:1px}
+/* Project menus belong to the physical bezel, matching its other keys. */
+.quinta-studio main>header .studio-menu>summary{border:10px solid transparent;border-image:url('assets/arcade/ivory-normal.png') 108 fill stretch;background:transparent;color:#172d3b;font:10px/1.25 QuintaArcade,'Segoe UI',sans-serif;padding:3px 5px;min-height:38px;box-shadow:0 3px 3px #0003}
+.quinta-studio main>header .studio-menu>summary:hover{border-image-source:url('assets/arcade/ivory-hover.png')}
+.quinta-studio main>header .studio-menu>summary:active{border-image-source:url('assets/arcade/ivory-pressed.png')}
+.quinta-studio main>header .studio-menu[open]>summary{border-image-source:url('assets/arcade/ivory-active.png')}
+/* Compact mixer and preset browser */
+.quinta-studio .studio-dock .channels{padding:8px!important}
+.quinta-studio .studio-dock .mixer-strip,.quinta-studio .studio-dock .loop-strip{grid-template-rows:29px repeat(4,24px) 57px 104px 49px!important;box-shadow:inset 0 1px #a2d5dd25;border:1px solid #385663;background:#10232d}
+.quinta-studio .studio-dock .channel-row.mixer-strip{width:148px;min-width:148px}
+.quinta-studio .studio-dock .mixer-strip>details>summary{line-height:23px;font:10px/23px Consolas,monospace;color:#b5dde5;background:#142e38;border-bottom:1px solid #34535e}
+.quinta-studio .studio-dock .mixer-strip>details[open]>summary,.quinta-studio .studio-dock .channel-select[aria-pressed=true]{background:#20516a;color:#d5f6ff}
+.quinta-studio .studio-dock .mixer-strip>.mixer-knobs,.quinta-studio .studio-dock .mixer-strip>.mixer-volume{padding:3px;background:#10232d;gap:1px}
+.quinta-studio .studio-dock .mixer-knobs .reverb-knob{width:27px;height:27px;border:2px solid #708b91;background:radial-gradient(circle at 35% 25%,#748992,#24323a 65%,#101b23);box-shadow:0 2px 3px #0009}
+.quinta-studio .studio-dock .mixer-knobs .reverb-knob:after{left:11px;top:2px;height:9px;transform-origin:50% 11px;background:#bce7ed}
+.quinta-studio .studio-dock .mixer-fader{height:68px;gap:7px}
+.quinta-studio .studio-dock .mixer-fader input[type=range]{height:67px!important;width:20px!important;appearance:none;writing-mode:vertical-lr;direction:rtl;background:repeating-linear-gradient(to bottom,#78939a 0 1px,transparent 1px 7px) center/12px 100% no-repeat;cursor:ns-resize;border:0;padding:0;margin:0;box-shadow:none}
+.quinta-studio .studio-dock .mixer-fader input::-webkit-slider-runnable-track{width:5px;background:#08151c;border:1px solid #54717b;border-radius:2px}
+.quinta-studio .studio-dock .mixer-fader input::-webkit-slider-thumb{appearance:none;width:19px;height:10px;background:linear-gradient(#b8c6c6,#61757b 45%,#344650 50%,#8b9fa2);border:1px solid #9eafb0;border-radius:2px;box-shadow:0 2px 3px #000b}
+.quinta-studio .studio-dock .mixer-volume-scale{font-size:7px;line-height:1}
+.quinta-studio .studio-dock .mixer-actions{padding:2px;gap:2px}
+.quinta-studio .studio-dock .mixer-actions button{min-height:19px;padding:2px;font:9px/1.1 Consolas,monospace}
+.quinta-studio .preset-categories{background:#102630!important;border:1px solid #517583!important;border-radius:4px!important;box-shadow:0 10px 28px #0009;max-height:min(420px,55vh);overflow:auto;scrollbar-color:#527585 #102630}
+.quinta-studio .preset-category>summary{background:#183540!important;color:#b8e1ea!important;font:11px Consolas,monospace;padding:7px 10px;border-bottom:1px solid #365765;cursor:pointer}
+.quinta-studio .preset-choice{gap:3px;padding:2px 4px;background:#102630}
+.quinta-studio .preset-choice button{background:#16303b!important;color:#c8e5e7!important;border:1px solid #34525f!important;min-height:26px;padding:5px 8px;border-radius:2px;font:11px Consolas,monospace}
+.quinta-studio .preset-choice button[aria-pressed=true]{background:#20516a!important;border-color:#78c5df!important}
+.quinta-studio .preset-choice button:last-child{color:#f2bd6c!important}
+.quinta-studio .preset-categories>label{color:#b5d7de;font:10px QuintaArcade,monospace;padding:8px}
+.quinta-studio .mixer-scroll:has(details[open]){overflow:visible!important}
+.quinta-studio .preset-category>summary .preset-step{float:right;display:inline-grid;place-items:center;min-height:21px;width:23px;margin:-3px 0 -3px 4px;padding:0;background:#17333f!important;color:#b6e6ef!important;border:1px solid #456777!important;border-radius:2px;font:18px/1 'Segoe UI',sans-serif;cursor:pointer}
+.quinta-studio .preset-category>summary .preset-step:hover{background:#28576b!important;color:white!important}

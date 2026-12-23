@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict');
+const {run}=require('./test-studio.cjs');
+run("state.chords=[0,1,2].map(i=>materialize(degree(i)));activeTrack=-1;var moving=state.chords[0].notes[0];picked=new Set([moving]);var initialPitch=moving.pitch;moveSelectedNotes(4)");
+assert.equal(run('state.chords[1].notes.includes(moving)'),true);
+assert.equal(run('moving.start'),0);
+assert.equal(run('moving.pitch===initialPitch'),true);
+run('moveSelectedNotes(-4)');
+assert.equal(run('state.chords[0].notes.includes(moving)'),true);
+run("state.tracks=[{name:'Melodía',notes:[{pitch:60,start:0,len:.25},{pitch:62,start:.25,len:.25}]}];activeTrack=0;picked=new Set(state.tracks[0].notes);moveSelectedNotes(.25)");
+assert.equal(run('state.tracks[0].notes[0].start'),.25);
+assert.equal(run('state.tracks[0].notes[1].start'),.5);
+console.log('PASS horizontal movement across chords and short melody notes');

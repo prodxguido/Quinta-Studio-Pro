@@ -86,3 +86,7 @@ El launcher puede consultar el endpoint `releases/latest` de GitHub indicado en 
 CI ejecuta pruebas y compila el instalador en Windows al subir a main o abrir un pull request. Un tag estable con formato `vX.Y.Z`, coincidente con package.json, activa el workflow de publicación. El release incluye el instalador, su blockmap, latest.yml, SHA256SUMS y notas generadas por GitHub. Los tags de prueba y las versiones preliminares se rechazan. El manifiesto describe el contrato propuesto para el launcher y requiere que el launcher implemente estos campos.
 
 Para validar localmente ejecutá `npm run launcher:verify` y `npm run test:ci` en Windows con Python disponible. Para compilar y verificar el paquete ejecutá `npm run dist`, `node verify-package.cjs` y `node scripts/verify-launcher.cjs --artifacts`. Estos comandos no publican versiones. No se debe crear un tag hasta solicitar expresamente una publicación.
+
+## Instaladores de prueba
+
+En GitHub Actions, abrí la ejecución de CI de QUINTA correspondiente al commit y descargá el artefacto QUINTA-Windows-x64 desde Artifacts. Requiere iniciar sesión en GitHub. El ZIP incluye el instalador y SHA256SUMS para verificarlo. Los artefactos de prueba duran 14 días y no crean un GitHub Release.

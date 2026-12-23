@@ -32,7 +32,7 @@ app.whenReady().then(async()=>{
   await pause(100);fs.writeFileSync(path.join(cache,'studio-shell-mixer.png'),(await win.webContents.capturePage()).toPNG());
   await run("document.querySelector('.studio-mixer').open=false;window.scrollTo(0,0)");await pause(200);
   fs.writeFileSync(path.join(cache,'studio-shell-desktop.png'),(await win.webContents.capturePage()).toPNG());
-  assert(await run("document.querySelector('.inspector').getBoundingClientRect().top >= $('rollwrap').getBoundingClientRect().bottom"));
+  assert(await run("document.querySelector('.inspector').getBoundingClientRect().left >= document.querySelector('.editor').getBoundingClientRect().right-1"),'inspector beside progression');
   for(const width of [1440,1024,768,390]){
    win.setSize(width,1000);await pause(100);
    assert(await run('document.documentElement.scrollWidth <= innerWidth+1'),'no page overflow at '+width);

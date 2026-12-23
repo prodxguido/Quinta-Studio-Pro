@@ -1,0 +1,87 @@
+const {app,BrowserWindow,session}=require('electron');
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const cache=path.join(__dirname,'.build-cache');
+app.setPath('userData',fs.mkdtempSync(path.join(cache,'arcade-profile-')));
+app.commandLine.appendSwitch('mute-audio');
+app.whenReady().then(async()=>{
+ const win=new BrowserWindow({show:false,width:1440,height:940,webPreferences:{offscreen:true,backgroundThrottling:false}});
+ session.defaultSession.webRequest.onBeforeRequest({urls:['https://*/*','http://*/*']},(_d,cb)=>cb({cancel:true}));
+ const run=code=>win.webContents.executeJavaScript(code,true),pause=ms=>new Promise(r=>setTimeout(r,ms));
+ const shot=async name=>{await pause(180);fs.writeFileSync(path.join(cache,name+'.png'),(await win.webContents.capturePage()).toPNG())};
+ try{
+  await win.loadFile(path.join(__dirname,'index.html'));
+  win.webContents.debugger.attach('1.3');
+  await win.webContents.debugger.sendCommand('Emulation.setFocusEmulationEnabled',{enabled:true});
+  for(let i=0;i<100&&!await run("!!document.querySelector('.studio-status')");i++)await pause(50);
+  await run('document.fonts.ready');await pause(250);
+  win.setSize(1441,940);await pause(80);win.setSize(1440,940);await pause(100);
+  assert(await run("document.fonts.check('16px QuintaArcade')"));
+  await run("state.chords=[0,4,5,3].map(i=>materialize(degree(i)));selected=1;render();fit()");
+  await run("state.chordInstrument='neon';state.tracks=[{name:'Melodía 1',instrument:'orbit',notes:[]}];activeTrack=0;render()");
+  assert(await run("globalMenu.dataset.sound==='orbit'"),'selected melody sound');
+  await run("globalMenu.querySelector('[data-category=Pads] .preset-step:last-child').click()");
+  assert(await run("state.tracks[0].instrument===instrumentOptions().find(([id])=>id&&soundCategory(id)==='Pads')[0] && state.chordInstrument==='neon' && globalMenu.open"),'top step changes only selected melody');
+  await run("globalMenu.querySelector('[data-category=Pads] .preset-step:last-child').click()");
+  assert(await run("state.tracks[0].instrument===instrumentOptions().filter(([id])=>id&&soundCategory(id)==='Pads')[1][0] && globalMenu.open"),'next pad without reopening');
+  await run("document.querySelectorAll('#trackList .preset-browser')[1].querySelector('[data-category=Pads] .preset-step:last-child').click()");
+  assert(await run("state.tracks[0].instrument===instrumentOptions().filter(([id])=>id&&soundCategory(id)==='Pads')[2][0] && globalMenu.dataset.sound===state.tracks[0].instrument"),'mixer and top synchronized');
+  await run("globalMenu.querySelector('summary').click();globalMenu.dispatchEvent(new PointerEvent('pointerleave'))");
+  assert(await run('globalMenu.open'),'sound menu stays open');
+  await run("globalMenu.querySelector('.preset-category summary').click()");
+  await shot('arcade-sound-menu');
+  await run("globalMenu.querySelector('summary').click();activeTrack=-1;render()");
+  assert(await run("globalMenu.dataset.sound==='neon'"),'chord sound restored');
+  await run("state.tracks=[];delete state.chordInstrument;render()");
+  assert(await run("!!$('key').closest('.workspace') && !!$('mode').closest('.workspace')"),'global controls inside screen');
+  assert(await run("$('rollwrap').parentElement===$('loopRuler').closest('.digital-roll')"),'loop and notes share display');
+  for(const id of ['key','mode','inv','duration','grid'])assert(await run(`getComputedStyle($('${id}')).appearance==='none'`),'digital selector '+id);
+  assert(await run("Math.abs($('loopRuler').getBoundingClientRect().left-$('roll').getBoundingClientRect().left)<2"),'ruler and piano alignment');
+  await run("$('inv').value='1';$('inv').dispatchEvent(new Event('change'));$('duration').value='8';$('duration').dispatchEvent(new Event('change'))");
+  assert(await run('state.chords[1].duration===8'),'duration selector still edits chord');
+  await run("$('undo').click();$('undo').click();fit()");
+  await shot('arcade-after');
+  const fullHeight=await run('document.documentElement.scrollHeight');
+  const full=await win.webContents.debugger.sendCommand('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:{x:0,y:0,width:1440,height:fullHeight,scale:1}});
+  fs.writeFileSync(path.join(cache,'arcade-digital-full.png'),Buffer.from(full.data,'base64'));
+  for(const [w,h] of [[1440,940],[900,650],[768,1000],[390,844]]){
+   win.setSize(w,h);await pause(200);await run('fit()');
+   assert(await run('document.documentElement.scrollWidth<=innerWidth+1'),'page overflow '+w);
+   if(w>=900)assert(await run("document.querySelector('.inspector').getBoundingClientRect().left>=document.querySelector('.editor').getBoundingClientRect().right-1"),'side inspector '+w);
+   if(w===900)await shot('arcade-minimum');
+   if(w===390)await shot('arcade-mobile');
+  }
+  win.setSize(1440,940);await pause(100);await run("fit();$('play').click()");await pause(250);
+  assert(await run("document.querySelectorAll('.chord.is-sounding').length===1"),'playback indicator');
+  assert(await run("!!document.querySelector('.chord.active:not(.is-sounding)')"),'selection independent from playback');
+  await shot('arcade-playing');
+  await run("selected=0;render()");await pause(80);
+  assert(await run("!!document.querySelector('.chord.active.is-sounding')"),'both states coexist');
+  await run("stop();$('save').focus()");await pause(80);
+  win.webContents.sendInputEvent({type:'keyDown',keyCode:'Tab'});
+  win.webContents.sendInputEvent({type:'keyUp',keyCode:'Tab'});await pause(80);
+  assert(await run("!document.querySelector('.chord.is-sounding')"),'clear playback');
+  assert(await run("getComputedStyle(document.activeElement).outlineStyle==='solid'"),'keyboard focus: '+await run("JSON.stringify({tag:document.activeElement.tagName,id:document.activeElement.id,focus:document.activeElement.matches(':focus'),visible:document.activeElement.matches(':focus-visible')})"));
+  await shot('arcade-focus');
+  await win.webContents.debugger.sendCommand('DOM.enable');
+  await win.webContents.debugger.sendCommand('CSS.enable');
+  const {root}=await win.webContents.debugger.sendCommand('DOM.getDocument');
+  const {nodeId}=await win.webContents.debugger.sendCommand('DOM.querySelector',{nodeId:root.nodeId,selector:'#sendLive'});
+  const capWidth=await run("$('sendLive').getBoundingClientRect().width");
+  for(const [pseudo,state] of [[['hover'],'hover'],[['hover','active'],'pressed']]){
+   await win.webContents.debugger.sendCommand('CSS.forcePseudoState',{nodeId,forcedPseudoClasses:pseudo});
+   assert((await run("getComputedStyle($('sendLive')).borderImageSource")).includes('ivory-'+state),'keycap '+state);
+   assert.equal(await run("$('sendLive').getBoundingClientRect().width"),capWidth,'stable hit area');
+   await shot('arcade-'+state);
+  }
+  await win.webContents.debugger.sendCommand('CSS.forcePseudoState',{nodeId,forcedPseudoClasses:[]});
+  await run("$('play').disabled=true");
+  assert(await run("getComputedStyle($('play')).borderImageSource==='none' && $('play').disabled"),'digital disabled transport');
+  await shot('arcade-disabled');await run("$('play').disabled=false");
+  await run("document.querySelector('.inspector-more').open=true");await shot('arcade-inspector');
+  await run("document.querySelector('.inspector-more').open=false;document.querySelector('.studio-mixer').open=true;document.querySelector('.studio-dock').scrollIntoView()");await shot('arcade-mixer');
+  await run("document.querySelector('.studio-mixer').open=false;window.scrollTo(0,0);document.querySelector('[data-part=progression]').click()");await shot('arcade-generator');
+  await run("document.querySelectorAll('dialog[open]').forEach(d=>d.close());window.scrollTo(0,0);const samples=['Cmaj7','Cm7','C♯m7/G♯','B♭maj7','F♯ø7'];const host=document.createElement('div');host.className='arcade-type-proof';host.style='display:flex;flex-wrap:wrap;gap:20px;padding:20px;background:#102129;color:#e9f2e9;font:28px Segoe UI';samples.forEach(s=>{const el=document.createElement('span');el.textContent=s;host.append(el)});document.querySelector('.editor').prepend(host)");
+  await shot('arcade-notation');
+  console.log('PASS Arcade: offline font, responsive widths, adjacent inspector, actual playback, independent selection, stop and keyboard focus.');app.exit(0);
+ }catch(e){console.error(e);app.exit(1)}
+});

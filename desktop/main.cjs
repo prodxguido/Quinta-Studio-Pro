@@ -6,16 +6,29 @@ const {sendToLive}=require('./live-transport.cjs');
 if(process.platform==='win32')app.setAppUserModelId('com.quinta.studio');
 function createWindow(){
  const win=new BrowserWindow({width:1440,height:940,minWidth:900,minHeight:650,backgroundColor:'#141615',title:'QUINTA',autoHideMenuBar:true,webPreferences:{preload:path.join(__dirname,'preload.cjs'),nodeIntegration:false,contextIsolation:true,sandbox:true,backgroundThrottling:false}});
+ let mayClose=false,closePending=false;
+ win.on('close',event=>{if(mayClose)return;event.preventDefault();if(closePending)return;closePending=true;const request=()=>{if(!win.isDestroyed())win.webContents.send('request-close')};if(win.webContents.isLoading())win.webContents.once('did-finish-load',request);else request()});
+ function resolveClose(event,allow){if(event.sender!==win.webContents)return;closePending=false;if(allow===true){mayClose=true;win.close()}}
+ ipcMain.on('resolve-close',resolveClose);win.on('closed',()=>ipcMain.removeListener('resolve-close',resolveClose));
  if(process.platform!=='darwin')Menu.setApplicationMenu(null);
  win.webContents.setWindowOpenHandler(({url})=>{if(url.startsWith('https://'))shell.openExternal(url);return {action:'deny'}});
  win.webContents.on('will-navigate',(event)=>event.preventDefault());
- win.webContents.session.setPermissionRequestHandler((contents,permission,callback)=>callback(false));
+ win.webContents.session.setPermissionRequestHandler((contents,permission,callback,details)=>callback(permission==='media'&&contents===win.webContents&&contents.getURL().startsWith('file:')&&(!details.mediaTypes||details.mediaTypes.every(t=>t==='audio'))));
  win.loadFile(path.join(__dirname,'..','index.html'));
 }
 require('./project-files.cjs')(ipcMain,app);
+require('./asio.cjs')(ipcMain,app);
 require('./max-for-live.cjs').register(ipcMain,app,shell,dialog);
 app.whenReady().then(createWindow);
-ipcMain.handle('send-to-live',(_event,payload)=>sendToLive(payload));
+let exportingLive=false;
+ipcMain.handle('send-to-live',async(event,payload)=>{
+ if(!event.senderFrame?.url.startsWith('file:')||exportingLive)throw Error('Envío no disponible.');
+ exportingLive=true;try{
+  if(!payload||payload.protocol!=='quinta-live-v1')throw Error('Proyecto inválido.');
+  const project=await require('./live-audio-files.cjs').prepareLiveAudio(payload,path.join(app.getPath('userData'),'Live Exports'));
+  return await sendToLive(project);
+ }finally{exportingLive=false}
+});
 autoUpdater.autoDownload=false;
 autoUpdater.autoInstallOnAppQuit=false;
 let updateState='idle';

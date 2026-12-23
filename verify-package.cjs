@@ -9,6 +9,13 @@ for(const name of ['index.html','app.js','studio.js','session.js','harmony.js','
  if(name.endsWith('.js')||name.endsWith('.cjs'))new (require('node:vm').Script)(asar.extractFile(archive,path.normalize(name)).toString(),{filename:name});
 }
 assert(!files.some(name=>name.includes('test-')));
+for(const name of ['arcade.css','assets/arcade/MixRefesArcade.ttf','assets/arcade/console-housing.png','assets/arcade/crt-frame.png','assets/arcade/crt-reflections.png'])assert(files.includes('/'+name),'Missing Arcade resource: '+name);
+const arcadeCSS=asar.extractFile(archive,'arcade.css').toString();
+for(const [,name] of arcadeCSS.matchAll(/url\('([^']+)'\)/g))assert(files.includes('/'+name),'Missing Arcade CSS asset: '+name);
+assert(!files.some(name=>/\.blend$|\.arcade-source|\/referencias\//.test(name)),'Source artwork leaked into application');
+for(const name of ['audio-timeline.js','close-guard.js','recording.css','desktop/asio.cjs','desktop/live-audio-files.cjs','desktop/live-transport.cjs'])assert(files.includes('/'+name),'Missing recording resource: '+name);
+for(const name of ['quinta_receiver.js','Remote Scripts/QUINTA/control_surface.py'])assert.deepEqual(fs.readFileSync(path.join(resources,'ableton',name)),fs.readFileSync(path.join('ableton',name)),'Stale Live integration: '+name);
+assert(fs.readFileSync(path.join(resources,'asio-host.exe')).equals(fs.readFileSync('desktop/asio-host.exe')),'Stale ASIO host');
 for(const name of require('./desktop/max-for-live.cjs').FILES){
  const packaged=path.join(resources,'ableton','QUINTA MIDI',name);
  assert.deepEqual(fs.readFileSync(packaged),fs.readFileSync(path.join('ableton','QUINTA MIDI',name)),'Stale/missing device resource: '+name);

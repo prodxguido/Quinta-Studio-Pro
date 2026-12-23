@@ -31,9 +31,15 @@ El Rack incluido es una copia del preset real del usuario, con su nombre exacto.
 
 ## Comportamiento
 
+El envío incluye una pista de audio por toma vocal. QUINTA ajusta el inicio a la rejilla elegida y luego aplica la compensación en milisegundos. Los loops vocales se renderizan hasta el final del arreglo y los efectos de voz quedan impresos en el WAV. La compensación anterior al inicio del Set recorta esa parte de la toma. Live recibe el audio sin Warp para conservar el tiempo del render a ese BPM.
+
+Los WAV quedan en la carpeta `Live Exports` de los datos de usuario de QUINTA. Live los referencia en su ubicación original. Para mover el Set, usá **Collect All and Save** en Live. No borres esos archivos mientras el Set los necesite. El envío limita cada voz a diez minutos y valida el tamaño total antes de importar.
+
+Para usar audio, instalá la integración actualizada y reiniciá Live. QUINTA comprueba la versión del receptor antes de enviar. Si Live no confirma el resultado, revisá Arrangement antes de repetir.
+
 El Remote Script localiza el preset siguiendo la ruta exacta desde `browser.user_library`. Si falta una carpeta, informa el nivel y las entradas visibles antes de crear una pista. Selecciona una pista MIDI nueva y carga el BrowserItem; espera una respuesta del JS inicializado por `live.thisdevice`. El receptor ya presente se reutiliza mediante ese mismo handshake.
 
-Las llamadas Live del script se hacen en `schedule_message`. Max recibe en baja prioridad con `udpreceive 9009 @defer 1`. No se usa el retorno de `create_midi_track`: se consulta la colección de pistas. Max valida todo el proyecto antes de crear pistas, omite canales vacíos, crea clips desde el beat 0 y verifica los IDs de notas devueltos. El tempo se aplica al terminar. Ante error intenta borrar solamente las pistas de esa importación y restaurar el tempo; informa si la limpieza falla.
+Las llamadas Live del script se hacen en `schedule_message`. Max recibe en baja prioridad con `udpreceive 9009 @defer 1`. No se usa el retorno de `create_midi_track` ni de `create_audio_track`: se consulta la colección de pistas. Max valida el proyecto antes de crear pistas, omite canales MIDI vacíos y verifica los IDs de notas devueltos. Aplica el tempo antes de crear clips y confirma después la posición y el estado de Warp del audio. Ante error intenta borrar solamente las pistas de esa importación y restaurar el tempo; informa si la limpieza falla.
 
 Cada pulsación exitosa es una nueva importación. Los reintentos UDP de la misma pulsación conservan ID y resultado para evitar duplicados durante 120 segundos. No es una garantía de exactamente una vez frente a reinicios de Live/Max o pérdida total de respuestas; esos casos quedan como resultado desconocido. Usar un único QUINTA Receiver por Set.
 

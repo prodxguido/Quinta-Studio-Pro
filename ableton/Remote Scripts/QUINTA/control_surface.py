@@ -100,8 +100,8 @@ class QUINTA(ControlSurface):
                     elif address == '/quinta_status' and tags == ',sss':
                         r = self._request
                         if r and args[0] == r['id']:
-                            if args[1] == 'ready' and args[2] == 'quinta-live-v2' and r['stage'] not in ('done', 'error'):
-                                self._reply('ready', 'Receptor v2 confirmado')
+                            if args[1] == 'ready' and args[2] in ('quinta-live-v2', 'quinta-live-v3') and r['stage'] not in ('done', 'error'):
+                                self._reply('ready', args[2])
                             elif args[1] in ('done', 'error') and r['stage'] == 'ready':
                                 if args[1] == 'error':
                                     self._fail(args[2])

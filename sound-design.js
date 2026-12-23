@@ -131,7 +131,6 @@ function soundCategory(id){if(studioVoices[id])return studioVoices[id].category;
 let favoriteSounds;try{favoriteSounds=new Set(JSON.parse(localStorage.getItem('quinta-favorite-sounds')||'[]'))}catch{favoriteSounds=new Set()}
 let presetPreview=false;
 function dismissMixerPanel(panel){
- panel.addEventListener('pointerleave',()=>{panel.open=false});
  panel.addEventListener('toggle',()=>{if(!panel.open)return;document.querySelectorAll('.preset-browser[open],.channel-arp[open],.channel-fx[open],.loop-choice[open]').forEach(other=>{if(other!==panel)other.open=false})});
 }
 document.addEventListener('pointerdown',e=>{document.querySelectorAll('.preset-browser[open],.channel-arp[open],.channel-fx[open],.loop-choice[open]').forEach(panel=>{if(!panel.contains(e.target))panel.open=false})});
@@ -139,13 +138,28 @@ function presetMenu(value,onChoose,global=false,index=-1){
  const menu=document.createElement('details');menu.className='preset-browser';const summary=document.createElement('summary');summary.textContent=instrumentOptions().find(([id])=>id===value)?.[1]||'Sonido global';menu.append(summary);
  dismissMixerPanel(menu);
  const panel=document.createElement('div');panel.className='preset-categories';menu.append(panel);
+ function selectPreset(id,category){
+  const scroll=panel.scrollTop;
+  onChoose(id);
+  // Selecting a sound rebuilds the channel strips. Restore the same browser.
+  const replacement=global?globalMenu:document.querySelectorAll('#trackList .preset-browser')[index+1];
+  if(replacement){replacement.open=true;const next=replacement.querySelector('[data-category="'+category+'"]');if(next)next.open=true;const area=replacement.querySelector('.preset-categories');if(area)area.scrollTop=scroll}
+  if(presetPreview){audio();tone(60+state.key,ctx.currentTime,.7,85,id,index)}
+ }
  const preview=document.createElement('label'),previewCheck=document.createElement('input');previewCheck.type='checkbox';previewCheck.checked=presetPreview;previewCheck.onchange=()=>{presetPreview=previewCheck.checked};preview.append(previewCheck,document.createTextNode(' Preescuchar al elegir'));panel.append(preview);
- function makeChoice(id,name){const line=document.createElement('div'),b=document.createElement('button'),star=document.createElement('button');line.className='preset-choice';b.type='button';b.textContent=name;b.setAttribute('aria-pressed',String(value===id));b.onclick=()=>{menu.open=false;onChoose(id);if(presetPreview){audio();tone(60+state.key,ctx.currentTime,.7,85,id,index)}};star.textContent=favoriteSounds.has(id)?'★':'☆';star.setAttribute('aria-label','Favorito: '+name);star.onclick=()=>{if(favoriteSounds.has(id))favoriteSounds.delete(id);else favoriteSounds.add(id);localStorage.setItem('quinta-favorite-sounds',JSON.stringify([...favoriteSounds]));star.textContent=favoriteSounds.has(id)?'★':'☆';refreshFavorites()};line.append(b,star);return line}
+ function makeChoice(id,name){const line=document.createElement('div'),b=document.createElement('button'),star=document.createElement('button');line.className='preset-choice';b.type='button';b.textContent=name;b.setAttribute('aria-pressed',String(value===id));b.onclick=()=>selectPreset(id,b.closest('.preset-category').dataset.category);star.textContent=favoriteSounds.has(id)?'★':'☆';star.setAttribute('aria-label','Favorito: '+name);star.onclick=()=>{if(favoriteSounds.has(id))favoriteSounds.delete(id);else favoriteSounds.add(id);localStorage.setItem('quinta-favorite-sounds',JSON.stringify([...favoriteSounds]));star.textContent=favoriteSounds.has(id)?'★':'☆';refreshFavorites()};line.append(b,star);return line}
  function refreshFavorites(){const items=panel.querySelector('.preset-items');if(items){items.innerHTML='';instrumentOptions().filter(([id])=>favoriteSounds.has(id)).forEach(([id,name])=>items.append(makeChoice(id,name)))}}
  menu.addEventListener('toggle',()=>{if(menu.open)refreshFavorites()});
  for(const category of ['Favoritos','Synths','Plucks','Bells','Bajos','Pads','Strings','Batería']){
-  const group=document.createElement('details');group.className='preset-category';group.onpointerenter=()=>{group.open=true};group.onpointerleave=()=>{if(!group.contains(document.activeElement))group.open=false};const heading=document.createElement('summary');heading.textContent=category;group.append(heading);const items=document.createElement('div');items.className='preset-items';
-  instrumentOptions().filter(([id])=>id&&(category==='Favoritos'?favoriteSounds.has(id):soundCategory(id)===category)).forEach(([id,name])=>items.append(makeChoice(id,name)));
+  const group=document.createElement('details');group.className='preset-category';const heading=document.createElement('summary');heading.textContent=category;group.append(heading);const items=document.createElement('div');items.className='preset-items';
+  group.dataset.category=category;
+  const options=instrumentOptions().filter(([id])=>id&&(category==='Favoritos'?favoriteSounds.has(id):soundCategory(id)===category));
+  for(const [direction,label] of [[-1,'Anterior'],[1,'Siguiente']]){
+   const arrow=document.createElement('button');arrow.type='button';arrow.textContent=direction<0?'‹':'›';arrow.className='preset-step';arrow.setAttribute('aria-label',label+' sonido de '+category);
+   arrow.onclick=e=>{e.preventDefault();e.stopPropagation();const list=instrumentOptions().filter(([id])=>id&&(category==='Favoritos'?favoriteSounds.has(id):soundCategory(id)===category));if(!list.length)return;const current=list.findIndex(([id])=>id===value);const next=current<0?(direction>0?0:list.length-1):(current+direction+list.length)%list.length;selectPreset(list[next][0],category)};
+   heading.append(arrow);
+  }
+  options.forEach(([id,name])=>items.append(makeChoice(id,name)));
   group.append(items);panel.append(group);
  }
  if(!global){const inherit=document.createElement('button');inherit.textContent='Usar sonido global';inherit.onclick=()=>onChoose('');panel.append(inherit)}
@@ -180,9 +194,18 @@ channelUI=function(){
   row.classList.add('mixer-strip');row.replaceChildren(header,menu,arpBox,filterPanel.panel,reverbPanel.panel,knobs,volume,actions);
  });
 };
-const globalMenu=presetMenu(state.sound||$('sound').value,id=>{checkpoint();state.sound=id;$('sound').value=id;globalMenu.querySelector('summary').textContent=instrumentOptions().find(([key])=>key===id)[1];render()},true);
+let globalMenu=presetMenu(state.sound||$('sound').value,()=>{},true),shownSoundChannel;
 $('sound').hidden=true;$('sound').after(globalMenu);
-const renderBeforeSoundDesign=render;render=function(){renderBeforeSoundDesign();const id=state.sound||'triangle';$('sound').value=id;globalMenu.querySelector('summary').textContent=instrumentOptions().find(([key])=>key===id)?.[1]||id};
+function syncActiveSoundMenu(){
+ const index=activeTrack,owner=channelSettings(index),id=index===-1?state.chordInstrument||'':owner?.instrument||'';
+ const effective=id||state.sound||'triangle',label=instrumentOptions().find(([key])=>key===effective)?.[1]||effective;
+ if(shownSoundChannel===index&&globalMenu.dataset.sound===id&&globalMenu.dataset.effective===effective)return;
+ const next=presetMenu(id||effective,chosen=>{checkpoint();if(index===-1)state.chordInstrument=chosen;else if(owner)owner.instrument=chosen;render()},true,index);
+ next.dataset.sound=id;next.dataset.effective=effective;next.querySelector('summary').textContent=label;
+ globalMenu.replaceWith(next);globalMenu=next;shownSoundChannel=index;
+}
+const channelUIBeforeActiveSound=channelUI;channelUI=function(){channelUIBeforeActiveSound();syncActiveSoundMenu()};
+const renderBeforeSoundDesign=render;render=function(){renderBeforeSoundDesign();$('sound').value=state.sound||'triangle';syncActiveSoundMenu()};
 const soundStyle=document.createElement('link');soundStyle.rel='stylesheet';soundStyle.href='sound-design.css';document.head.append(soundStyle);render();
 const mixerStyle=document.createElement('link');mixerStyle.rel='stylesheet';mixerStyle.href='mixer.css';document.head.append(mixerStyle);
 function setupLoopMixer(){
